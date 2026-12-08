@@ -10,16 +10,16 @@ const now = new Date(Date.now() + 3600e3).toISOString()
 const [datum, zeit] = [now.slice(0, 10), now.slice(11, 16) + ':00']
 const ort = JSON.parse(await p.evaluate(async () => (await fetch('/web/api/reiseloesung/orte?suchbegriff=Berlin%20S%C3%BCdkreuz&typ=ALL&limit=1')).text()))[0]
 console.log('ortId', ort.id)
-const vm = ['ICE','EC_IC','IR','REGIONAL','SBAHN','BUS','SCHIFF','UBAHN','TRAM','ANRUFPFLICHTIG'].map(v => 'verkehrsmittel[]=' + v).join('&')
-const variants = {
-  'mit ortId': `/web/api/reiseloesung/abfahrten?datum=${datum}&zeit=${zeit}&ortExtId=${ort.extId}&ortId=${encodeURIComponent(ort.id)}&mitVias=true&maxVias=8&${vm}`,
-  'ohne vias': `/web/api/reiseloesung/abfahrten?datum=${datum}&zeit=${zeit}&ortExtId=${ort.extId}&ortId=${encodeURIComponent(ort.id)}&${vm}`,
-}
-for (const [name, url] of Object.entries(variants)) {
-  const res = await p.evaluate(async u => { const r = await fetch(u, { headers: { Accept: 'application/json' } }); return { s: r.status, t: (await r.text()).slice(0, 1200) } }, url)
-  console.log(`\n=== ${name}: HTTP ${res.s}\n${res.t}`)
-}
+// 1) Verbindungssuche (wie die Suche auf bahn.de)
+const body = { abfahrtsHalt: ort.id, anfrageZeitpunkt: `${datum}T${zeit}`, ankunftsHalt: 'A=1@O=Frankfurt(Main)Hbf@X=8663785@Y=50107149@U=80@L=8000105@', ankunftSuche: 'ABFAHRT', klasse: 'KLASSE_2', produktgattungen: ['ICE','EC_IC','IR','REGIONAL','SBAHN','BUS','SCHIFF','UBAHN','TRAM','ANRUFPFLICHTIG'], reisende: [{ typ: 'ERWACHSENER', ermaessigungen: [{ art: 'KEINE_ERMAESSIGUNG', klasse: 'KLASSENLOS' }], alter: [], anzahl: 1 }], schnelleVerbindungen: true, sitzplatzOnly: false, bikeCarriage: false, reservierungsKontingenteVorhanden: false, nurDeutschlandTicketVerbindungen: false, deutschlandTicketVorhanden: false }
+const res = await p.evaluate(async b => { const r = await fetch('/web/api/angebote/fahrplan', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(b) }); return { s: r.status, t: (await r.text()).slice(0, 1500) } }, body)
+console.log(`\n=== fahrplan: HTTP ${res.s}\n${res.t}`)
+// 2) Abfahrtstafel-Seite auf bahnhof.de (HTML)
 const q = await ctx.newPage()
-const r3 = await q.goto('https://www.bahnhof.de/api/boards/departures?evaNumbers=8011113&duration=60&locale=de').catch(e => null)
-console.log('\n=== bahnhof.de:', r3?.status(), (await r3?.text().catch(() => ''))?.slice(0, 1200))
+for (const u of ['https://www.bahnhof.de/berlin-suedkreuz/abfahrt', 'https://www.bahnhof.de/berlin-suedkreuz/abfahrt?transport=FERNVERKEHR']) {
+  const r3 = await q.goto(u, { waitUntil: 'networkidle' }).catch(e => null)
+  const txt = await q.evaluate(() => document.body.innerText).catch(() => '')
+  console.log('\n=== bahnhof.de Seite', u, r3?.status(), txt.replace(/\s+/g, ' ').slice(0, 1200))
+  const api = []
+}
 await b.close()
