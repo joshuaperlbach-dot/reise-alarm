@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/fetch_geo.py
+      - run: python3 check.py --route
       - run: |
           if [ -n "$(git status --porcelain docs/geo)" ]; then
             git config user.name "reise-alarm"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

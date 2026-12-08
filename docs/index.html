@@ -92,7 +92,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--txt);fo
 <section class="clay mapcard" aria-label="Streckenkarte">
   <div class="cap" id="mapcap"></div>
   <svg id="map" viewBox="0 0 400 420" role="img" aria-label="Strecke von Berlin über Frankfurt nach Lang Göns"></svg>
-  <div class="note">Strecke vereinfacht · Umriss: Natural Earth</div>
+  <div class="note" id="mapnote">Umriss: Natural Earth</div>
 </section>
 
 <style>
@@ -148,7 +148,7 @@ const toMin=t=>{const m=/(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]
 const clean=t=>String(t||"").replace("≈ ","");
 const dur=m=>m>=60?(Math.floor(m/60)+" Std."+(m%60?" "+m%60+" Min.":"")):m+" Min.";
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-let trip=null,live={},updated=null,de=null;const geo={};
+let trip=null,live={},updated=null,de=null,flixRoute=null;const geo={};
 
 async function getJSON(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
 async function loadAll(){
@@ -157,6 +157,8 @@ async function loadAll(){
   }catch(e){if(!trip){$("#top").innerHTML=`<p class="lbl">Reiseplan konnte nicht geladen werden.</p>`;return}}
   try{const s=await getJSON("status.json");live=s[trip.id]||{};updated=s._updated||null}catch(e){}
   if(!de)try{de=await getJSON("geo/de.json")}catch(e){de=[]}
+  if(flixRoute===null){const fi=trip.steps.findIndex(s=>s.flix);flixRoute=false;
+    if(fi>=0)try{flixRoute=await getJSON(`geo/route-${trip.id}-${fi}.json`)}catch(e){}}
   render();
   for(const p of trip.places)if(!(p.id in geo)){geo[p.id]=null;getJSON(`geo/${p.id}.json`).then(g=>{geo[p.id]=g;drawMini(p)}).catch(()=>{geo[p.id]=false;drawMini(p)})}
 }
@@ -216,10 +218,14 @@ function proj([lon,lat]){const k=Math.cos(51*Math.PI/180),sx=W/((BB.e-BB.w)*k),s
 const pathOf=pts=>"M"+pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join("L");
 function routeLen(pts){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return L}
 function pointAt(pts,L,d){for(let i=1;i<pts.length;i++)if(L[i]>=d){const f=(d-L[i-1])/((L[i]-L[i-1])||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f]}return pts.at(-1)}
-function rIdx(p){let bi=0,bd=1e9;trip.route.forEach(([lo,la],i)=>{const d=Math.hypot(lo-p.lon,la-p.lat);if(d<bd){bd=d;bi=i}});return bi}
-function mePos(pts,L){
-  const st=dayState(),P=trip.places;
+function rIdx(p,R){let bi=0,bd=1e9;(R||trip.route).forEach(([lo,la],i)=>{const d=Math.hypot(lo-p.lon,la-p.lat);if(d<bd){bd=d;bi=i}});return bi}
+function mePos(pts,L,R){
+  const st=dayState(),P=trip.places,rIdx0=rIdx;const rIdx=p=>rIdx0(p,R);
   if(st==="before")return{xy:pts[rIdx(P[0])],d:0};
+  // echte Zugposition von Flix, solange der Zug fährt
+  const fl=Object.values(live.flix||{})[0];
+  if(st==="today"&&fl&&fl.location&&fl.progress&&!/BEFORE|FINISHED/.test(fl.progress)){
+    const j=rIdx({lon:fl.location.lon,lat:fl.location.lat});return{xy:proj([fl.location.lon,fl.location.lat]),d:L[j]}}
   if(st==="after")return{xy:pts.at(-1),d:L.at(-1)};
   const now=nowMin();
   for(let j=0;j<P.length;j++){
@@ -231,9 +237,14 @@ function mePos(pts,L){
   }
   return{xy:pts.at(-1),d:L.at(-1)};
 }
+function fullRoute(){
+  if(!flixRoute||!flixRoute.length)return trip.route;
+  const P=trip.places,before=P.slice(0,2).map(p=>[p.lon,p.lat]),after=P.slice(2).map(p=>[p.lon,p.lat]);
+  return[...before,...flixRoute,...after];
+}
 function drawMap(){
   if(!de)return;
-  const land=pathOf(de.map(proj))+"Z",pts=trip.route.map(proj),L=routeLen(pts),me=mePos(pts,L);
+  const R=fullRoute(),land=pathOf(de.map(proj))+"Z",pts=R.map(proj),L=routeLen(pts),me=mePos(pts,L,R);
   let g=`<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--top)"/></linearGradient>
     <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
   g+=`<path d="${land}" transform="translate(7,11)" fill="var(--lo)" opacity=".55" filter="url(#soft)"/>`;
@@ -243,6 +254,8 @@ function drawMap(){
   g+=`<path d="${rp}" fill="none" stroke="var(--lo)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".5" transform="translate(1,1.5)"/>
       <path d="${rp}" fill="none" stroke="var(--groove)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="${rp}" fill="none" stroke="var(--peach)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${me.d.toFixed(1)} 9999"/>`;
+  for(const s of (Object.values(live.flix||{})[0]||{}).stops||[]){if(!s.lat||trip.places.some(p=>Math.abs(p.lat-s.lat)<.05&&Math.abs(p.lon-s.lon)<.05))continue;
+    const [x,y]=proj([s.lon,s.lat]);g+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--hi)" stroke="var(--wallR)" stroke-width="2"/><text x="${x+8}" y="${y+4}" font-family="Instrument Sans,sans-serif" font-size="12" font-weight="600" fill="var(--mut)">${esc(s.name)}</text>`}
   const labels={suedkreuz:["Berlin",12,-12,"start"],"ffm-hbf":["Frankfurt",-14,14,"end"],langgoens:["Lang Göns",-14,-6,"end"]};
   trip.places.forEach(p=>{const [x,y]=proj([p.lon,p.lat]),l=labels[p.id];
     g+=`<ellipse cx="${x}" cy="${y+3}" rx="7" ry="4" fill="var(--wallR)"/><rect x="${x-7}" y="${y-2}" width="14" height="5" fill="var(--wallR)"/><ellipse cx="${x}" cy="${y-2}" rx="7" ry="4" fill="var(--hi)" stroke="var(--wallL)"/>`;
@@ -250,6 +263,7 @@ function drawMap(){
   const [mx,my]=me.xy;
   g+=`<circle class="me-ring" cx="${mx}" cy="${my-4}" r="9" fill="var(--peach)"/><circle cx="${mx+1.5}" cy="${my-1}" r="9" fill="var(--lo)" opacity=".5"/><circle cx="${mx}" cy="${my-4}" r="9" fill="var(--peach)" stroke="var(--hi)" stroke-width="2.5"/>`;
   $("#map").innerHTML=g;
+  $("#mapnote").textContent=(flixRoute&&flixRoute.length?"FlixTrain-Strecke laut Flix · ":"Strecke vereinfacht · ")+"Umriss: Natural Earth";
   $("#mapcap").innerHTML=`<span class="pill">Berlin → ${esc(trip.places.at(-1).name)}</span><span class="pill hot">${Math.round(progress()*100)} %</span>`;
 }
 

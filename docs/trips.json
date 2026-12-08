@@ -1,44 +1,206 @@
 [
-  {
-    "id": "2026-12-20-langgoens",
-    "date": "2026-12-20",
-    "title": "Berlin → Langgöns",
-    "subtitle": "Sonntag, 20. Dezember",
-    "checklist": [
-      ["Deutschlandticket", "für Ringbahn, S-Bahn Frankfurt und RB37"],
-      ["FlixTrain-Ticket", "09:58 ab Südkreuz · Wagen 1, Platz 5B"],
-      ["Eltern Bescheid geben", "Ankunft Langgöns 15:17, Gleis 3"],
-      ["Wasser, Snacks, Ladekabel", "für gut 4 Std. FlixTrain"]
-    ],
-    "route": [[13.4146, 52.5492], [13.3653, 52.4753], [12.65, 51.87], [11.99, 51.48], [11.04, 50.97], [10.32, 50.98], [9.68, 50.55], [8.93, 50.12], [8.6859, 50.0999], [8.6638, 50.1071], [8.667, 50.4975]],
-    "places": [
-      {"id": "schoenhauser", "name": "Schönhauser Allee", "city": "Berlin", "lat": 52.5492, "lon": 13.4146,
-       "arrStep": 0, "depStep": 1, "todo": "Ringbahn Richtung Südkreuz. Über Ostkreuz (S42) ist kürzer."},
-      {"id": "suedkreuz", "name": "Südkreuz", "city": "Berlin", "lat": 52.4753, "lon": 13.3653,
-       "arrStep": 1, "depStep": 3, "todo": "Runter zu den Fernbahngleisen. Wagen 1, Platz 5B."},
-      {"id": "ffm-sued", "name": "Frankfurt Süd", "city": "Frankfurt", "lat": 50.0999, "lon": 8.6859,
-       "arrStep": 3, "depStep": 5, "todo": "Runter zur S-Bahn, S3–S6 Richtung Hauptbahnhof."},
-      {"id": "ffm-hbf", "name": "Frankfurt Hbf", "city": "Frankfurt", "lat": 50.1071, "lon": 8.6638,
-       "arrStep": 5, "depStep": 7, "todo": "Aus dem Tiefbahnhof hoch in die Halle, zu Gleis 15."},
-      {"id": "langgoens", "name": "Lang Göns", "city": "Langgöns", "lat": 50.4975, "lon": 8.667,
-       "arrStep": 7, "todo": "Gleis 3. Eltern holen dich ab."}
-    ],
-    "steps": [
-      {"k": "w", "line": "Zu Fuß", "from": "Zuhause", "to": "S Schönhauser Allee", "dep": "09:05", "arr": "09:13"},
-      {"k": "s", "line": "Ringbahn", "dir": "S41/S42 · alle 5–10 Min.", "from": "Schönhauser Allee", "to": "Südkreuz", "dep": "≈ 09:15", "arr": "≈ 09:42"},
-      {"x": "≈ 16 Min.", "text": "Fernbahngleise unten"},
-      {"k": "f", "line": "FLX10", "dir": "Richtung Basel Bad Bf", "from": "Berlin Südkreuz", "to": "Frankfurt Süd", "dep": "09:58", "arr": "14:14", "seat": "Wagen 1 · Platz 5B",
-       "watch": {"dep": "8011113", "arr": "8002041", "line": "FLX10"}},
-      {"x": "≈ 6 Min.", "tight": true, "text": "runter zur S-Bahn"},
-      {"k": "s", "line": "S-Bahn", "dir": "S3 / S4 / S5 / S6", "from": "Frankfurt Süd", "to": "Frankfurt Hbf (tief)", "dep": "≈ 14:20", "arr": "≈ 14:26"},
-      {"x": "≈ 7 Min.", "tight": true, "text": "hoch zu Gleis 15"},
-      {"k": "r", "line": "RB37", "dir": "Richtung Gießen · Zug 24620", "from": "Frankfurt Hbf", "fromGl": "15", "to": "Lang Göns", "toGl": "3", "dep": "14:33", "arr": "15:17",
-       "watch": {"dep": "8000105", "arr": "8003520", "line": "RB37"}},
-      {"end": true, "at": "15:17", "text": "Eltern holen dich ab", "sub": "Lang Göns, Gleis 3"}
-    ],
-    "transfers": [
-      {"from": "3-arr", "to": "7-dep", "min": 13, "label": "Frankfurt Süd → RB37 ab Hbf",
-       "fallback": "Nächste RB37/RE30 Richtung Gießen in der DB-App suchen und den Eltern Bescheid geben."}
-    ]
-  }
+ {
+  "id": "2026-12-20-langgoens",
+  "date": "2026-12-20",
+  "title": "Berlin → Langgöns",
+  "subtitle": "Sonntag, 20. Dezember",
+  "checklist": [
+   [
+    "Deutschlandticket",
+    "für Ringbahn, S-Bahn Frankfurt und RB37"
+   ],
+   [
+    "FlixTrain-Ticket",
+    "09:58 ab Südkreuz · Wagen 1, Platz 5B"
+   ],
+   [
+    "Eltern Bescheid geben",
+    "Ankunft Langgöns 15:17, Gleis 3"
+   ],
+   [
+    "Wasser, Snacks, Ladekabel",
+    "für gut 4 Std. FlixTrain"
+   ]
+  ],
+  "route": [
+   [
+    13.4146,
+    52.5492
+   ],
+   [
+    13.3653,
+    52.4753
+   ],
+   [
+    12.65,
+    51.87
+   ],
+   [
+    11.99,
+    51.48
+   ],
+   [
+    11.04,
+    50.97
+   ],
+   [
+    10.32,
+    50.98
+   ],
+   [
+    9.68,
+    50.55
+   ],
+   [
+    8.93,
+    50.12
+   ],
+   [
+    8.6859,
+    50.0999
+   ],
+   [
+    8.6638,
+    50.1071
+   ],
+   [
+    8.667,
+    50.4975
+   ]
+  ],
+  "places": [
+   {
+    "id": "schoenhauser",
+    "name": "Schönhauser Allee",
+    "city": "Berlin",
+    "lat": 52.5492,
+    "lon": 13.4146,
+    "arrStep": 0,
+    "depStep": 1,
+    "todo": "Ringbahn Richtung Südkreuz. Über Ostkreuz (S42) ist kürzer."
+   },
+   {
+    "id": "suedkreuz",
+    "name": "Südkreuz",
+    "city": "Berlin",
+    "lat": 52.4753,
+    "lon": 13.3653,
+    "arrStep": 1,
+    "depStep": 3,
+    "todo": "Runter zu den Fernbahngleisen. Wagen 1, Platz 5B."
+   },
+   {
+    "id": "ffm-sued",
+    "name": "Frankfurt Süd",
+    "city": "Frankfurt",
+    "lat": 50.0999,
+    "lon": 8.6859,
+    "arrStep": 3,
+    "depStep": 5,
+    "todo": "Runter zur S-Bahn, S3–S6 Richtung Hauptbahnhof."
+   },
+   {
+    "id": "ffm-hbf",
+    "name": "Frankfurt Hbf",
+    "city": "Frankfurt",
+    "lat": 50.1071,
+    "lon": 8.6638,
+    "arrStep": 5,
+    "depStep": 7,
+    "todo": "Aus dem Tiefbahnhof hoch in die Halle, zu Gleis 15."
+   },
+   {
+    "id": "langgoens",
+    "name": "Lang Göns",
+    "city": "Langgöns",
+    "lat": 50.4975,
+    "lon": 8.667,
+    "arrStep": 7,
+    "todo": "Gleis 3. Eltern holen dich ab."
+   }
+  ],
+  "steps": [
+   {
+    "k": "w",
+    "line": "Zu Fuß",
+    "from": "Zuhause",
+    "to": "S Schönhauser Allee",
+    "dep": "09:05",
+    "arr": "09:13"
+   },
+   {
+    "k": "s",
+    "line": "Ringbahn",
+    "dir": "S41/S42 · alle 5–10 Min.",
+    "from": "Schönhauser Allee",
+    "to": "Südkreuz",
+    "dep": "≈ 09:15",
+    "arr": "≈ 09:42"
+   },
+   {
+    "x": "≈ 16 Min.",
+    "text": "Fernbahngleise unten"
+   },
+   {
+    "k": "f",
+    "line": "FLX10",
+    "dir": "Richtung Basel Bad Bf",
+    "from": "Berlin Südkreuz",
+    "to": "Frankfurt Süd",
+    "dep": "09:58",
+    "arr": "14:14",
+    "seat": "Wagen 1 · Platz 5B",
+    "flix": {
+     "order": "3420375335",
+     "from": "Südkreuz",
+     "to": "Frankfurt Süd"
+    }
+   },
+   {
+    "x": "≈ 6 Min.",
+    "tight": true,
+    "text": "runter zur S-Bahn"
+   },
+   {
+    "k": "s",
+    "line": "S-Bahn",
+    "dir": "S3 / S4 / S5 / S6",
+    "from": "Frankfurt Süd",
+    "to": "Frankfurt Hbf (tief)",
+    "dep": "≈ 14:20",
+    "arr": "≈ 14:26"
+   },
+   {
+    "x": "≈ 7 Min.",
+    "tight": true,
+    "text": "hoch zu Gleis 15"
+   },
+   {
+    "k": "r",
+    "line": "RB37",
+    "dir": "Richtung Gießen · Zug 24620",
+    "from": "Frankfurt Hbf",
+    "fromGl": "15",
+    "to": "Lang Göns",
+    "toGl": "3",
+    "dep": "14:33",
+    "arr": "15:17"
+   },
+   {
+    "end": true,
+    "at": "15:17",
+    "text": "Eltern holen dich ab",
+    "sub": "Lang Göns, Gleis 3"
+   }
+  ],
+  "transfers": [
+   {
+    "from": "3-arr",
+    "to": "7-dep",
+    "min": 13,
+    "label": "Frankfurt Süd → RB37 ab Hbf",
+    "fallback": "Nächste RB37/RE30 Richtung Gießen in der DB-App suchen und den Eltern Bescheid geben."
+   }
+  ]
+ }
 ]
