@@ -2,7 +2,7 @@
 """Reise-Alarm: prüft Verspätungen, Ausfälle und Gleisänderungen,
 schickt ntfy-Pushes und schreibt die Echtzeit in docs/status.json für die Reise-Seite.
 
-Daten: db-rest (https://v6.db.transport.rest), enthält DB-Züge und FlixTrains.
+Daten: db-vendo-client (DB-Navigator-Daten), enthält DB-Züge und FlixTrains.
 Nur Standardbibliothek.
 
   python check.py           normaler Lauf (vom Zeitplan)
@@ -10,14 +10,13 @@ Nur Standardbibliothek.
 """
 import json
 import os
+import subprocess
 import sys
-import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Berlin")
-API = os.environ.get("DB_API", "https://v6.db.transport.rest")
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TRIPS_FILE = os.path.join(ROOT, "docs", "trips.json")
 STATUS_FILE = os.path.join(ROOT, "docs", "status.json")
@@ -33,10 +32,20 @@ WINDOW_AFTER = 30    # bis so viele Min. nach der letzten Ankunft
 # ---------- Hilfsfunktionen ----------
 
 def get(path, **params):
-    url = f"{API}{path}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers={"User-Agent": "reise-alarm (github actions)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    """Fragt die DB-Daten über db.mjs (db-vendo-client) ab. path wie bei db-rest."""
+    parts = path.strip("/").split("/")
+    if parts[0] == "locations":
+        args = ["locations", params["query"]]
+    else:  # stops/<id>/departures|arrivals
+        args = [parts[2], parts[1], params["when"], str(params.get("duration", 40))]
+    for attempt in range(2):
+        r = subprocess.run(["node", os.path.join(ROOT, "db.mjs"), *args],
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode == 0:
+            data = json.loads(r.stdout)
+            return {parts[2]: data} if parts[0] == "stops" else data
+        err = r.stderr.strip().splitlines()[-1:] or ["unbekannter Fehler"]
+    raise RuntimeError(f"DB-Abfrage fehlgeschlagen: {err[0][:200]}")
 
 
 def norm(s):

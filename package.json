@@ -1,0 +1,8 @@
+{
+  "name": "reise-alarm",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "db-vendo-client": "6.11.3"
+  }
+}

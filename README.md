@@ -28,4 +28,4 @@ In `docs/trips.json` eine Reise ergänzen. Schritte mit `"watch"` werden überwa
 `transfers` verbindet eine Ankunft (`"3-arr"` = Schritt 3, Ankunft) mit einer Abfahrt und warnt,
 wenn weniger als `min` Minuten bleiben. Oder einfach Claude die Screenshots schicken.
 
-Datenquelle: [db-rest](https://v6.db.transport.rest) (inoffiziell, kostenlos). Wenn sie ausfällt, kommt einmal ein Hinweis-Push.
+Datenquelle: [db-vendo-client](https://github.com/public-transport/db-vendo-client), dieselben Daten wie im DB Navigator (inoffiziell, kostenlos). Wenn sie ausfällt, kommt einmal ein Hinweis-Push.
