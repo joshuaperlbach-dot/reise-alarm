@@ -271,6 +271,12 @@ def main():
 
     if "--test" in sys.argv:
         lines = []
+        try:
+            probe = get("/stops/8011113/departures", when=now.isoformat(), duration=20)["departures"]
+            lines.append(f"API ok: {len(probe)} Abfahrten jetzt in Südkreuz, z. B. "
+                         + ", ".join(sorted({(p.get('line') or {}).get('name', '?') for p in probe})[:6]))
+        except Exception as e:  # noqa: BLE001
+            lines.append(f"API-Test jetzt: Fehler {e}")
         for trip in trips:
             d = date.fromisoformat(trip["date"])
             for c in checks_of(trip):
