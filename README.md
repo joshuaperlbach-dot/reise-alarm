@@ -24,7 +24,7 @@ der Reise-Seite: **https://joshuaperlbach-dot.github.io/reise-alarm/**
 ## Neue Reise eintragen
 
 In `docs/trips.json` eine Reise ergänzen. Schritte mit `"watch"` werden überwacht:
-`dep`/`arr` ist der Haltestellenname (wie in der DB-App) und `line` die Linie (`FLX10`, `RB37`, `ICE 597` …).
+`dep`/`arr` ist die EVA-Nummer des Bahnhofs (z. B. `8011113` = Berlin Südkreuz, steht u. a. bei OpenStreetMap als `uic_ref`) und `line` die Linie (`FLX10`, `RB37`, `ICE 597` …).
 `transfers` verbindet eine Ankunft (`"3-arr"` = Schritt 3, Ankunft) mit einer Abfahrt und warnt,
 wenn weniger als `min` Minuten bleiben. Oder einfach Claude die Screenshots schicken.
 

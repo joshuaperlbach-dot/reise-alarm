@@ -42,6 +42,7 @@ def get(path, **params):
         r = subprocess.run(["node", os.path.join(ROOT, "db.mjs"), *args],
                            capture_output=True, text=True, timeout=60)
         if r.returncode == 0:
+            print(r.stderr.strip())
             data = json.loads(r.stdout)
             return {parts[2]: data} if parts[0] == "stops" else data
         err = r.stderr.strip().splitlines()[-1:] or ["unbekannter Fehler"]
