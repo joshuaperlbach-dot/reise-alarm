@@ -45,7 +45,7 @@ def get(path, **params):
             data = json.loads(r.stdout)
             return {parts[2]: data} if parts[0] == "stops" else data
         err = r.stderr.strip().splitlines()[-1:] or ["unbekannter Fehler"]
-    raise RuntimeError(f"DB-Abfrage fehlgeschlagen: {err[0][:200]}")
+    raise RuntimeError(f"DB-Abfrage fehlgeschlagen: {err[0][:400]}")
 
 
 def norm(s):
