@@ -6,7 +6,7 @@ const p = await ctx.newPage()
 const seen = []
 p.on('response', async r => { const ct = r.headers()['content-type'] || ''; if (ct.includes('json') || r.url().includes('_rsc') || r.url().includes('/api/')) seen.push(`${r.status()} ${ct.slice(0,30)} ${r.url().slice(0,200)}`) })
 for (const u of ['https://www.bahnhof.de/frankfurt-main-sued/ankunft', 'https://www.bahnhof.de/frankfurt-main-hbf/abfahrt?transport=REGIONALVERKEHR']) {
-  const r = await p.goto(u, { waitUntil: 'networkidle' })
+  const r = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForFunction(() => document.body.innerText.includes('Gleis'), null, { timeout: 30000 }).catch(() => console.log('kein Gleis-Text'))
   console.log('\n=== URL', u, r?.status(), p.url())
   const rows = await p.evaluate(() => {
     const cands = [...document.querySelectorAll('li, tr, [role=row], article')].filter(e => /Gleis/.test(e.innerText) && e.innerText.length < 600)
