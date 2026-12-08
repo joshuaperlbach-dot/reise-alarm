@@ -1,0 +1,46 @@
+name: Reise-Alarm
+
+on:
+  schedule:
+    # alle 10 Min. zwischen 05:00 und 17:59 UTC (= 06–18 Uhr Winterzeit, 07–19 Uhr Sommerzeit).
+    # An Tagen ohne Reise beendet sich das Skript nach einer Sekunde.
+    - cron: "*/10 5-17 * * *"
+    # Übersicht am Vortag (18:00 bzw. 19:00 Uhr)
+    - cron: "5 17,18 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Test-Push schicken und API prüfen"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reise-alarm
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prüfen
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python check.py ${{ (github.event_name == 'workflow_dispatch' && inputs.test) && '--test' || '' }}
+      - name: Status speichern
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "reise-alarm"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json docs/status.json
+            git commit -m "Echtzeit-Status $(TZ=Europe/Berlin date +'%d.%m. %H:%M')"
+            git pull --rebase -q && git push -q
+          fi

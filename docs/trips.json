@@ -1,0 +1,31 @@
+[
+  {
+    "id": "2026-12-20-langgoens",
+    "date": "2026-12-20",
+    "title": "Berlin → Langgöns",
+    "subtitle": "Sonntag, 20. Dezember · Deutschlandticket + FlixTrain",
+    "checklist": [
+      ["Deutschlandticket", "für S41, S-Bahn in Frankfurt und RB37"],
+      ["FlixTrain-Ticket", "09:58 ab Südkreuz · Wagen 1, Platz 5B"],
+      ["Eltern Bescheid geben", "Ankunft Langgöns 15:17, Gleis 3"],
+      ["Wasser, Snacks, Ladekabel", "für gut 4 Std. FlixTrain"]
+    ],
+    "steps": [
+      {"k": "w", "line": "Zu Fuß", "from": "Zuhause", "to": "S Schönhauser Allee", "dep": "09:05", "arr": "09:13", "note": "8 Min. Weg"},
+      {"k": "s", "line": "S41", "dir": "Ring · fährt alle 5–10 Min.", "from": "Schönhauser Allee", "to": "Südkreuz", "dep": "≈ 09:15", "arr": "≈ 09:42", "note": "spätestens die Bahn um ca. 09:25 nehmen"},
+      {"x": "≈ 16 Min.", "text": "Fernbahn-Gleise unten, Gleis auf der Tafel prüfen"},
+      {"k": "f", "line": "FLX10", "dir": "Richtung Basel Bad Bf", "from": "Berlin Südkreuz", "to": "Frankfurt Süd", "dep": "09:58", "arr": "14:14", "note": "<b>Wagen 1 · Platz 5B</b>",
+       "watch": {"dep": "Berlin Südkreuz", "arr": "Frankfurt(Main)Süd", "line": "FLX10"}},
+      {"x": "≈ 6 Min.", "tight": true, "text": "runter zur S-Bahn (S3–S6 Richtung Hbf)"},
+      {"k": "s", "line": "S-Bahn", "dir": "S3 / S4 / S5 / S6 · alle paar Min.", "from": "Frankfurt Süd", "to": "Frankfurt Hbf (tief)", "dep": "≈ 14:20", "arr": "≈ 14:26", "note": "Linie und Zeit in der DB-App prüfen"},
+      {"x": "≈ 7 Min.", "tight": true, "text": "hoch in die Bahnhofshalle zu Gleis 15"},
+      {"k": "r", "line": "RB37", "dir": "Richtung Gießen · Zug 24620", "from": "Frankfurt Hbf", "fromGl": "15", "to": "Langgöns", "toGl": "3", "dep": "14:33", "arr": "15:17",
+       "watch": {"dep": "Frankfurt(Main)Hbf", "arr": "Langgöns", "line": "RB37"}},
+      {"end": true, "at": "15:17", "text": "Eltern holen dich ab", "sub": "Langgöns, Gleis 3"}
+    ],
+    "transfers": [
+      {"from": "3-arr", "to": "7-dep", "min": 13, "label": "Frankfurt Süd → RB37 ab Hbf",
+       "fallback": "Nächste RB37/RE30 Richtung Gießen in der DB-App suchen und den Eltern Bescheid geben."}
+    ]
+  }
+]

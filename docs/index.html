@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reise</title>
+<meta name="theme-color" content="#0a6e43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Reise">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eef0,#0b100f);--card:light-dark(rgba(255,255,255,.78),rgba(32,42,40,.78));--ink:light-dark(#0f1a17,#eef4f1);--mut:light-dark(#56635f,#a2b0ab);--hair:light-dark(rgba(20,40,35,.12),rgba(255,255,255,.1));--warn:light-dark(#b45309,#fbbf24);--wbg:light-dark(rgba(245,158,11,.16),rgba(251,191,36,.14));--bad:light-dark(#c2001a,#ff6b7d);--ok:light-dark(#0a6e43,#4ade80);--s:#0a6e43;--r:#e2001a;--f:#73d700;--fi:#1f3a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Onest",ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+.glass{background:var(--card);border:1px solid var(--hair);box-shadow:0 10px 30px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{font-size:clamp(26px,7vw,34px);line-height:1.05;margin:4px 0;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:0;color:var(--mut);font-size:14px}
+.live{font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}.live b{color:var(--ok)}
+.badge{font-weight:800;font-size:13px;padding:3px 9px;border-radius:8px;color:#fff;white-space:nowrap}
+.b-s{background:var(--s)}.b-r{background:var(--r)}.b-f{background:var(--f);color:var(--fi)}.b-w{background:var(--hair);color:var(--ink)}
+.gl{display:inline-flex;gap:5px;align-items:baseline;padding:4px 10px;border-radius:10px;font-weight:700;font-size:13px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);white-space:nowrap}.gl b{font-size:17px}
+.gl.chg,.leg .gl.chg{background:#ffd400;color:#1a1a00;border-color:#ffd400}
+.hero{border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.eb{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mut);display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:p 2s infinite}@keyframes p{50%{opacity:.3}}
+.hm{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ht{font-size:clamp(44px,14vw,60px);font-weight:800;letter-spacing:-.04em;line-height:.9}
+.hc{text-align:right;font-weight:700}.hc span{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.hw{font-size:18px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hs{color:var(--mut);font-size:14px}
+.hero .gl{background:var(--hair);border-color:var(--hair);align-self:flex-start;font-size:14px}.hero .gl b{font-size:24px}
+.hero .gl.chg{background:#ffd400;color:#1a1a00}
+.dl{font-weight:700;color:var(--bad)}.alert{background:var(--wbg);color:var(--warn);font-weight:600;border-radius:12px;padding:8px 12px;font-size:14px}
+.alert.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.check{border-radius:22px;padding:6px}
+.check label{display:flex;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;min-height:44px}
+.check label+label{border-top:1px solid var(--hair)}
+.check input{appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--mut);flex:none;margin:0;display:grid;place-items:center}
+.check input:checked{background:var(--ok);border-color:var(--ok)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check .t{font-weight:600;display:block}.check .s{font-size:13px;color:var(--mut)}.check input:checked+span{opacity:.5}
+.sh{font-size:13px;font-weight:700;color:var(--mut);margin:6px 4px 8px}
+.leg{border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;color:#fff;border:1px solid rgba(255,255,255,.25);transition:opacity .3s}
+.leg.s{background:linear-gradient(160deg,#1a8a58,var(--s))}.leg.r{background:linear-gradient(160deg,#f2334a,var(--r))}.leg.f{background:linear-gradient(160deg,#8be22a,var(--f));color:var(--fi)}
+.leg.w{background:var(--card);color:var(--ink);border-color:var(--hair)}
+.leg.f .gl{background:rgba(0,0,0,.08);border-color:rgba(0,0,0,.1)}.leg.w .gl{background:var(--hair)}
+.leg.f .badge{background:rgba(0,0,0,.12);color:var(--fi)}.leg.s .badge,.leg.r .badge{background:rgba(255,255,255,.22)}
+.tm{display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:17px;min-width:56px;gap:14px}
+.tm s{display:block;font-size:12px;font-weight:500;opacity:.75}.tm em{font-style:normal;display:block;background:rgba(255,255,255,.92);color:#c2001a;border-radius:6px;padding:0 5px}
+.tm .a{opacity:.8}
+.bd{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stn{font-weight:650;overflow-wrap:anywhere}
+.mid{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.nt{font-size:13px;opacity:.92}.nt.w{font-weight:700}
+.leg.past{opacity:.4}.leg.now{outline:3px solid var(--ok);outline-offset:2px}.leg.cx{outline:3px solid var(--bad);outline-offset:2px}
+.x{display:flex;gap:10px;align-items:center;padding:8px 16px 8px 34px;font-size:13px;color:var(--mut);position:relative;flex-wrap:wrap}
+.x::before{content:"";position:absolute;left:23px;top:0;bottom:0;border-left:2px dotted var(--mut)}
+.x b{color:var(--ink)}.pill{background:var(--wbg);color:var(--warn);font-weight:700;padding:3px 9px;border-radius:999px;font-size:12px}
+.pill.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}.pill.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.end{border-radius:22px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.end span{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+footer{color:var(--mut);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><div><h1 id="title">Reise</h1><p id="sub">Lädt …</p></div><div class="live" id="live"></div></header>
+  <section class="hero glass" id="hero" aria-live="polite"></section>
+  <section class="check glass" id="check"></section>
+  <section id="tl"></section>
+  <footer>Echtzeit von der DB (inkl. FlixTrain), alle 10 Min. aktualisiert. Zeiten mit ≈ sind geschätzt.</footer>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toMin=t=>{const m=/(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null};
+const dur=m=>m>=60?(Math.floor(m/60)+" Std."+(m%60?" "+m%60+" Min.":"")):m+" Min.";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let trip=null,live={},updated=null;
+
+async function getJSON(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadAll(){
+  try{
+    const trips=await getJSON("trips.json");
+    const t=today();
+    trip=trips.filter(x=>x.date>=t).sort((a,b)=>a.date<b.date?-1:1)[0]||trips.sort((a,b)=>a.date<b.date?1:-1)[0];
+  }catch(e){if(!trip){$("#sub").textContent="Reiseplan konnte nicht geladen werden.";return}}
+  try{const s=await getJSON("status.json");live=(s[trip.id]||{});updated=s._updated||null}catch(e){}
+  render();
+}
+
+// Echtzeit-Werte für einen Schritt: Abfahrt/Ankunft, Gleis
+function rt(i,kind){return (live.legs||{})[i+"-"+kind]||null}
+function timeCell(plan,info){
+  if(!info||info.cancelled)return esc(plan);
+  if(info.delay>0)return`<s>${esc(plan)}</s><em>${esc(info.time)}</em>`;
+  return esc(plan);
+}
+function glCell(planned,info){
+  const p=info?.platform||planned;if(!p)return"";
+  const chg=info&&info.plannedPlatform&&info.platform&&info.platform!==info.plannedPlatform;
+  return`<span class="gl${chg?" chg":""}">Gl. <b>${esc(p)}</b></span>`;
+}
+const effDep=(s,i)=>toMin(rt(i,"dep")?.time||s.dep);
+const effArr=(s,i)=>toMin(rt(i,"arr")?.time||s.arr);
+
+function render(){
+  if(!trip)return;
+  document.title=trip.title;
+  $("#title").textContent=trip.title;$("#sub").textContent=trip.subtitle||"";
+  if(updated){const u=new Date(updated);$("#live").innerHTML=`<b>●</b> Echtzeit<br>Stand ${u.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}`}
+
+  // Checkliste
+  $("#check").innerHTML=(trip.checklist||[]).map((c,i)=>{let on=false;try{on=localStorage.getItem(trip.id+"-c"+i)==="1"}catch(e){}
+    return`<label for="c${i}"><input type="checkbox" id="c${i}" data-i="${i}"${on?" checked":""}><span><span class="t">${esc(c[0])}</span><span class="s">${esc(c[1])}</span></span></label>`}).join("");
+
+  const d=new Date(),now=d.getHours()*60+d.getMinutes(),t=today(),isToday=t===trip.date,isPast=t>trip.date;
+  const steps=trip.steps,legs=[];
+  const tr=live.transfers||{};
+  $("#tl").innerHTML=`<div class="sh">Ablauf</div>`+steps.map((s,i)=>{
+    if(s.x!=null){
+      // Umstieg: live berechnen, falls ein überwachter Umstieg hier liegt
+      const prev=steps.slice(0,i).map((q,j)=>[q,j]).reverse().find(([q])=>q.k),next=steps.slice(i+1).map((q,j)=>[q,j+i+1]).find(([q])=>q.k);
+      let liveT=null;for(const k in tr){const [a]=k.split(">");if(+a.split("-")[0]===prev?.[1])liveT=tr[k]}
+      const pill=liveT?`<span class="pill ${liveT.ok?"ok":"bad"}">${liveT.ok?"Anschluss klappt":"Anschluss wackelt"} · ${liveT.slack} Min. bis zur Abfahrt</span>`:"";
+      return`<div class="x">${s.tight?`<span class="pill">${esc(s.x)} Umstieg</span>`:`<span><b>${esc(s.x)}</b> Puffer</span>`}<span>${esc(s.text)}</span>${pill}</div>`}
+    if(s.end){const a=rt(steps.findLastIndex(q=>q.k),"arr");return`<div class="x"></div><div class="end glass"><div>${esc(s.text)}<span>${esc(s.sub)}</span></div><div>${a&&a.delay>0?`<span class="dl">${esc(a.time)}</span>`:esc(s.at)}</div></div>`}
+    legs.push([s,i]);
+    const dI=rt(i,"dep"),aI=rt(i,"arr"),cx=dI?.cancelled||aI?.cancelled;
+    let st="";if(isPast)st="past";else if(isToday){if(now>=effArr(s,i))st="past";else if(now>=effDep(s,i))st="now"}
+    if(cx)st+=" cx";
+    const rem=[...new Set([...(dI?.remarks||[]),...(aI?.remarks||[])])];
+    return`<article class="leg ${s.k} ${st}"><div class="tm"><span>${timeCell(s.dep,dI)}</span><span class="a">${timeCell(s.arr,aI)}</span></div><div class="bd">
+      <div class="row"><span class="stn">${esc(s.from)}</span>${glCell(s.fromGl,dI)}</div>
+      <div class="mid"><span class="badge b-${s.k}">${esc(s.line)}</span>${s.dir?`<span>${esc(s.dir)}</span>`:""}</div>
+      ${cx?`<div class="nt w">Fällt aus! Alternative in der DB-App suchen.</div>`:""}
+      ${s.note?`<div class="nt">${s.note}</div>`:""}
+      ${rem.map(r=>`<div class="nt w">⚠︎ ${esc(r)}</div>`).join("")}
+      <div class="row"><span class="stn">${esc(s.to)}</span>${glCell(s.toGl,aI)}</div></div></article>`}).join("");
+
+  // Hero: nächster Schritt mit Echtzeit
+  const h=$("#hero");
+  if(isPast){h.innerHTML=`<div class="eb">Reise erledigt</div><div class="hw">Angekommen ✓</div>`;return}
+  const [f0]=legs[0];
+  if(!isToday){
+    const days=Math.round((new Date(trip.date+"T12:00")-new Date(t+"T12:00"))/864e5);
+    const wd=new Date(trip.date+"T12:00").toLocaleDateString("de-DE",{weekday:"long"});
+    h.innerHTML=`<div class="eb">${esc(wd)} · ${days===1?"morgen":"in "+days+" Tagen"}</div>
+     <div class="hm"><div class="ht">${esc(f0.dep.replace("≈ ",""))}</div><div class="hc">Losgehen<span>${esc(trip.date.split("-").reverse().join("."))}</span></div></div>
+     <div class="hw">${esc(f0.line)}: ${esc(f0.from)} → ${esc(f0.to)}</div>`;return}
+  let tgt=null,ride=false;
+  for(const [s,i] of legs){if(now<effDep(s,i)){tgt=[s,i];break}if(now<effArr(s,i)){tgt=[s,i];ride=true;break}}
+  if(!tgt){const e=steps.find(q=>q.end);h.innerHTML=`<div class="eb">Geschafft</div><div class="hw">${esc(e?.text||"Angekommen")} ✓</div>`;return}
+  const [s,i]=tgt,dI=rt(i,"dep"),aI=rt(i,"arr");
+  const tm=ride?(aI?.time||s.arr):(dI?.time||s.dep),left=toMin(tm)-now;
+  const delay=(ride?aI:dI)?.delay;
+  const nx=legs[legs.findIndex(([,j])=>j===i)+1];
+  const bad=Object.values(tr).find(x=>!x.ok);
+  h.innerHTML=`<div class="eb"><span class="dot"></span>${ride?"Unterwegs":"Als Nächstes"}</div>
+   ${dI?.cancelled?`<div class="alert bad">${esc(s.line)} fällt aus! Alternative in der DB-App suchen.</div>`:""}
+   ${bad?`<div class="alert bad">Anschluss wackelt: nur ${bad.slack} Min. zum Umsteigen</div>`:""}
+   <div class="hm"><div class="ht">${esc(tm.replace("≈ ",""))}</div><div class="hc">${ride?"noch":"in"} ${dur(Math.max(0,left))}<span>${delay>0?`<span class="dl">+${delay} Min.</span>`:ride?"bis "+esc(s.to):"Abfahrt"}</span></div></div>
+   <div class="hw"><span class="badge b-${s.k}">${esc(s.line)}</span>${ride?"bis "+esc(s.to):"ab "+esc(s.from)}</div>
+   ${ride&&nx?`<div class="hs">Dann ${esc(nx[0].line)} um ${esc(rt(nx[1],"dep")?.time||nx[0].dep)}</div>`:`<div class="hs">nach ${esc(s.to)} · an ${esc(aI?.time||s.arr)}</div>`}
+   ${ride?glCell(s.toGl,aI):glCell(s.fromGl,dI)}`;
+}
+
+$("#check").addEventListener("change",e=>{try{localStorage.setItem(trip.id+"-c"+e.target.dataset.i,e.target.checked?"1":"0")}catch(_){}});
+loadAll();setInterval(loadAll,60000);setInterval(render,30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll()});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>

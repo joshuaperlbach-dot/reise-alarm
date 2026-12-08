@@ -1,0 +1,16 @@
+{
+  "name": "Reise",
+  "short_name": "Reise",
+  "description": "Mein Reiseplan mit Echtzeit",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b100f",
+  "theme_color": "#0a6e43",
+  "lang": "de",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
