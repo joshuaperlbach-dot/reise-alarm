@@ -40,7 +40,7 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--txt);font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) calc(46px + env(safe-area-inset-right)) 60px max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:22px}
+.wrap{max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) calc(52px + env(safe-area-inset-right)) 60px max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:22px}
 .clay{background:var(--bg);border-radius:26px;box-shadow:var(--raise)}
 .num{font-family:var(--num);font-weight:800;letter-spacing:.01em;line-height:.85}
 .lbl{font-size:13px;color:var(--mut);font-weight:600}
@@ -53,28 +53,28 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--txt);fo
 <body>
 
 <style>
-.rail{position:fixed;top:calc(18px + env(safe-area-inset-top));bottom:calc(18px + env(safe-area-inset-bottom));right:calc(14px + env(safe-area-inset-right));width:16px;border-radius:99px;box-shadow:var(--inset);z-index:5}
-.rail .fill{position:absolute;left:5px;right:5px;top:6px;border-radius:9px;background:linear-gradient(var(--peach),var(--peachd));opacity:.55;height:0;transition:height .8s}
-.rail .tick{position:absolute;left:4px;width:8px;height:8px;border-radius:50%;background:var(--bg);box-shadow:var(--raise-s);transform:translateY(-50%)}
+.rail{position:fixed;top:calc(18px + env(safe-area-inset-top));bottom:calc(18px + env(safe-area-inset-bottom));right:calc(10px + env(safe-area-inset-right));width:18px;border-radius:99px;box-shadow:var(--inset);z-index:5}
+.rail .fill{position:absolute;left:6px;right:6px;top:6px;border-radius:9px;background:linear-gradient(var(--peach),var(--peachd));opacity:.55;height:0;transition:height .8s}
+.rail .tick{position:absolute;left:5px;width:8px;height:8px;border-radius:50%;background:var(--bg);box-shadow:var(--raise-s);transform:translateY(-50%)}
 .rail .tick.done{background:var(--peach);box-shadow:none;opacity:.7}
-.rail .dot{position:absolute;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--peach);box-shadow:3px 4px 8px rgba(120,60,20,.4),inset -3px -4px 6px rgba(0,0,0,.18),inset 3px 3px 5px rgba(255,255,255,.45);transform:translateY(-50%);transition:top .8s}
-.rail .pct{position:absolute;right:30px;transform:translateY(-50%);font-family:var(--num);font-weight:800;font-size:17px;color:var(--peachd);background:var(--bg);padding:2px 8px;border-radius:9px;box-shadow:var(--raise-s);white-space:nowrap;transition:top .8s}
+.rail .dot{position:absolute;left:50%;width:34px;height:34px;margin-left:-17px;display:grid;place-items:center;font:800 12px/1 var(--num);color:#2b1a12;border-radius:50%;background:var(--peach);box-shadow:3px 4px 8px rgba(120,60,20,.4),inset -3px -4px 6px rgba(0,0,0,.18),inset 3px 3px 5px rgba(255,255,255,.45);transform:translateY(-50%);transition:top .8s}
+
 </style>
-<div class="rail" id="rail" aria-label="Reisefortschritt"><div class="fill" id="fill"></div><div class="dot" id="dot"></div><div class="pct" id="pct">0 %</div></div>
+<div class="rail" id="rail" aria-label="Reisefortschritt"><div class="fill" id="fill"></div><div class="dot" id="dot">0%</div></div>
 
 <main class="wrap">
 <style>
 .top h1{margin:0;font:700 15px/1.2 var(--txt);color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 14px;margin-top:10px}
+.hero{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
 .hero .t{font-size:clamp(84px,30vw,128px);color:var(--ink)}
 .hero .t.late{color:var(--bad)}
-.hero .when{text-align:right;padding-bottom:10px}
+.hero .when{display:flex;gap:8px;align-items:baseline}
 .hero .when .num{font-size:30px;color:var(--peachd)}
 .hero .what{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:19px;font-weight:700;color:var(--ink2)}
 .alert{border-radius:16px;padding:10px 14px;font-weight:700;color:#2b1a12;background:var(--peach);box-shadow:var(--raise-s);margin:12px 0 0}
 .next{display:grid;gap:10px;margin-top:16px}
-.nx{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;box-shadow:var(--raise-s)}
-.nx .num{font-size:28px;color:var(--ink2)}
+.nx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;box-shadow:var(--raise-s)}
+.nx .num{font-size:28px;color:var(--ink2);min-width:58px}
 .nx .num s{display:block;font-size:13px;color:var(--mut);font-family:var(--txt);font-weight:500}
 .nx .num.late{color:var(--bad)}
 .nx b{display:block;font-size:15px}.nx small{color:var(--mut);font-size:13px}
@@ -204,7 +204,7 @@ function renderTop(){
   const e=upcoming[0];
   let when;
   if(st==="before"){const days=Math.round((new Date(trip.date+"T12:00")-new Date(ymd(new Date())+"T12:00"))/864e5);when=`<span class="num">${days===1?"Morgen":"In "+days+" Tagen"}</span>`}
-  else when=`<span class="lbl">in</span><br><span class="num">${esc(dur(e.min-now))}</span>`;
+  else when=`<span class="lbl">in</span><span class="num">${esc(dur(e.min-now))}</span>`;
   html+=`<div class="hero"><div class="t num${e.t.late?" late":""}">${esc(e.t.time)}</div><div class="when">${when}</div>
     <div class="what">${esc(e.title)}${e.t.gl?`<span class="pill gl${e.t.glChg?" hot":""}">Gl. <b>${esc(e.t.gl)}</b></span>`:""}${e.t.late?`<span class="pill hot">+${e.t.late} Min.</span>`:""}</div></div>`;
   html+=`<div class="next">`+upcoming.slice(1,4).map(x=>`<div class="nx"><span class="num${x.t.late?" late":""}">${x.t.late?`<s>${esc(x.t.plan)}</s>`:""}${x.t.approx?"≈":""}${esc(x.t.time)}</span><span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span>${x.t.gl?`<span class="pill gl${x.t.glChg?" hot":""}">Gl. <b>${esc(x.t.gl)}</b></span>`:"<span></span>"}</div>`).join("")+`</div>`;
@@ -220,19 +220,19 @@ function routeLen(pts){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Ma
 function pointAt(pts,L,d){for(let i=1;i<pts.length;i++)if(L[i]>=d){const f=(d-L[i-1])/((L[i]-L[i-1])||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f]}return pts.at(-1)}
 function rIdx(p,R){let bi=0,bd=1e9;(R||trip.route).forEach(([lo,la],i)=>{const d=Math.hypot(lo-p.lon,la-p.lat);if(d<bd){bd=d;bi=i}});return bi}
 function mePos(pts,L,R){
-  const st=dayState(),P=trip.places,rIdx0=rIdx;const rIdx=p=>rIdx0(p,R);
-  if(st==="before")return{xy:pts[rIdx(P[0])],d:0};
+  const st=dayState(),P=trip.places,ri=p=>rIdx(p,R);
+  if(st==="before")return{xy:pts[ri(P[0])],d:0};
   // echte Zugposition von Flix, solange der Zug fährt
   const fl=Object.values(live.flix||{})[0];
   if(st==="today"&&fl&&fl.location&&fl.progress&&!/BEFORE|FINISHED/.test(fl.progress)){
-    const j=rIdx({lon:fl.location.lon,lat:fl.location.lat});return{xy:proj([fl.location.lon,fl.location.lat]),d:L[j]}}
+    const j=ri({lon:fl.location.lon,lat:fl.location.lat});return{xy:proj([fl.location.lon,fl.location.lat]),d:L[j]}}
   if(st==="after")return{xy:pts.at(-1),d:L.at(-1)};
   const now=nowMin();
   for(let j=0;j<P.length;j++){
-    const p=P[j],ia=rIdx(p),dep=p.depStep!=null?T(p.depStep,"dep").min:1e9;
+    const p=P[j],ia=ri(p),dep=p.depStep!=null?T(p.depStep,"dep").min:1e9;
     if(now<=dep)return{xy:pts[ia],d:L[ia]};
     const q=P[j+1];if(!q)break;
-    const ib=rIdx(q),qa=T(q.arrStep,"arr").min;
+    const ib=ri(q),qa=T(q.arrStep,"arr").min;
     if(now<qa){const f=(now-dep)/((qa-dep)||1),d=L[ia]+(L[ib]-L[ia])*f;return{xy:pointAt(pts,L,d),d}}
   }
   return{xy:pts.at(-1),d:L.at(-1)};
@@ -330,7 +330,7 @@ function renderRail(){
   trip.places.forEach(p=>{const m=p.arrStep>0?T(p.arrStep,"arr").min:a,t=document.createElement("div");
     t.className="tick"+((st==="after"||st==="today"&&now>=m)?" done":"");t.style.top=(6+h*(m-a)/(b-a))+"px";rail.appendChild(t)});
   const y=6+h*pr;$("#dot").style.top=y+"px";$("#fill").style.height=Math.max(0,y-6)+"px";
-  $("#pct").style.top=y+"px";$("#pct").textContent=Math.round(pr*100)+" %";
+  $("#dot").textContent=Math.round(pr*100)+"%";
 }
 
 function renderCheck(){
