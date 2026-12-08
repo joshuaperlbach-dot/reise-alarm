@@ -8,6 +8,7 @@ const client = createClient(dbnav, 'reise-alarm (github.com/joshuaperlbach-dot/r
 const [cmd, a, b, c] = process.argv.slice(2)
 
 let out
+try {
 if (cmd === 'locations') {
 	out = await client.locations(a, { results: 3, addresses: false, poi: false })
 } else if (cmd === 'departures' || cmd === 'arrivals') {
@@ -15,5 +16,9 @@ if (cmd === 'locations') {
 	out = res[cmd] || res
 } else {
 	throw new Error('unbekannter Befehl: ' + cmd)
+}
+} catch (e) {
+	console.error(`${e.name}: ${e.message}${e.statusCode ? ' (HTTP ' + e.statusCode + ')' : ''}${e.code ? ' ' + e.code : ''}`)
+	process.exit(1)
 }
 process.stdout.write(JSON.stringify(out))
