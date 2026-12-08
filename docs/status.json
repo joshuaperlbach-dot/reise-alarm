@@ -1,1 +1,77 @@
-{}
+{
+ "2026-12-20-langgoens": {
+  "flix": {
+   "3": {
+    "location": null,
+    "progress": "BEFORE_DEPARTURE",
+    "stops": [
+     {
+      "delay": null,
+      "lat": 52.475687,
+      "lon": 13.365562,
+      "name": "Berlin Südkreuz",
+      "time": "09:56"
+     },
+     {
+      "delay": null,
+      "lat": 51.478526,
+      "lon": 11.987716,
+      "name": "Halle (Saale) Hbf",
+      "time": "11:00"
+     },
+     {
+      "delay": null,
+      "lat": 50.972454,
+      "lon": 11.038239,
+      "name": "Erfurt Hbf",
+      "time": "11:44"
+     },
+     {
+      "delay": null,
+      "lat": 50.554587,
+      "lon": 9.683728,
+      "name": "Fulda",
+      "time": "13:03"
+     },
+     {
+      "delay": null,
+      "lat": 50.099857,
+      "lon": 8.685935,
+      "name": "Frankfurt (Main) Süd",
+      "time": "14:14"
+     }
+    ]
+   }
+  },
+  "legs": {
+   "3-arr": {
+    "cancelled": false,
+    "delay": null,
+    "planned": "2026-12-20T14:14:00+01:00",
+    "plannedPlatform": null,
+    "platform": null,
+    "real": "2026-12-20T14:14:00+01:00",
+    "remarks": [],
+    "time": "14:14"
+   },
+   "3-dep": {
+    "cancelled": false,
+    "delay": null,
+    "planned": "2026-12-20T09:58:00+01:00",
+    "plannedPlatform": null,
+    "platform": null,
+    "real": "2026-12-20T09:58:00+01:00",
+    "remarks": [],
+    "time": "09:58"
+   }
+  },
+  "transfers": {
+   "3-arr>7-dep": {
+    "min": 13,
+    "ok": true,
+    "slack": 19
+   }
+  }
+ },
+ "_updated": "2026-12-08T22:57:06+01:00"
+}
