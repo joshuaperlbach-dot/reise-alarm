@@ -4,174 +4,336 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reise</title>
-<meta name="theme-color" content="#0a6e43">
+<meta name="theme-color" content="#e9dfc9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#22333a" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Reise">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e9eef0,#0b100f);--card:light-dark(rgba(255,255,255,.78),rgba(32,42,40,.78));--ink:light-dark(#0f1a17,#eef4f1);--mut:light-dark(#56635f,#a2b0ab);--hair:light-dark(rgba(20,40,35,.12),rgba(255,255,255,.1));--warn:light-dark(#b45309,#fbbf24);--wbg:light-dark(rgba(245,158,11,.16),rgba(251,191,36,.14));--bad:light-dark(#c2001a,#ff6b7d);--ok:light-dark(#0a6e43,#4ade80);--s:#0a6e43;--r:#e2001a;--f:#73d700;--fi:#1f3a00}
+/* VOICE: ruhig, taktil, auf einen Blick lesbar unterwegs
+   IDEA: ein Reiseplan aus Ton geformt: Karte, Stationen und Zeiten als erhabene Objekte
+   PICTURE: Ton-Relief der Strecke, darunter ein Stapel Stationskarten mit 3D-Häuserblöcken
+   COLOUR+TYPE: Creme-Ton, Burnt Peach als einziger Akzent, Deep Steel Blue als Tinte; Big Shoulders für Zeiten, Instrument Sans für Text
+   LAYOUT: eine Spalte, rechts eine Rille mit Fortschrittspunkt über die ganze Höhe */
+:root{color-scheme:light;
+ --bg:#e9dfc9;--hi:#fff8ea;--lo:#c8b996;--ink:#2f454c;--ink2:#3f5a62;--mut:#7d7a6c;--peach:#fe8254;--peachd:#e0683d;--bad:#c8431f;--groove:#d9cdb2;
+ --top:#f3ead8;--wallL:#e2d6bc;--wallR:#cdbf9f;--wallB:#d6c9ac;--road:#f6efe1;--rail:#b9aa89;--green:#dcdcb8;
+ --raise:6px 6px 14px rgba(110,90,50,.28),-6px -6px 14px rgba(255,250,238,.9);
+ --raise-s:3px 3px 7px rgba(110,90,50,.26),-3px -3px 7px rgba(255,250,238,.85);
+ --inset:inset 3px 3px 7px rgba(110,90,50,.28),inset -3px -3px 7px rgba(255,250,238,.9);
+ --num:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--txt:"Instrument Sans",ui-sans-serif,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+ --bg:#22333a;--hi:#2d434b;--lo:#16232a;--ink:#efe6d2;--ink2:#d9ccb2;--mut:#9fb0b2;--peach:#ff8a5e;--peachd:#ff7444;--bad:#ff7a5a;--groove:#1c2a30;
+ --top:#3a525a;--wallL:#2f454c;--wallR:#22343a;--wallB:#293d44;--road:#2b3f46;--rail:#5e7880;--green:#2f4a45;
+ --raise:6px 6px 14px rgba(0,0,0,.45),-5px -5px 12px rgba(70,100,110,.25);
+ --raise-s:3px 3px 7px rgba(0,0,0,.45),-3px -3px 7px rgba(70,100,110,.22);
+ --inset:inset 3px 3px 7px rgba(0,0,0,.45),inset -3px -3px 7px rgba(70,100,110,.22)}}
+:root[data-theme=dark]{color-scheme:dark;
+ --bg:#22333a;--hi:#2d434b;--lo:#16232a;--ink:#efe6d2;--ink2:#d9ccb2;--mut:#9fb0b2;--peach:#ff8a5e;--peachd:#ff7444;--bad:#ff7a5a;--groove:#1c2a30;
+ --top:#3a525a;--wallL:#2f454c;--wallR:#22343a;--wallB:#293d44;--road:#2b3f46;--rail:#5e7880;--green:#2f4a45;
+ --raise:6px 6px 14px rgba(0,0,0,.45),-5px -5px 12px rgba(70,100,110,.25);
+ --raise-s:3px 3px 7px rgba(0,0,0,.45),-3px -3px 7px rgba(70,100,110,.22);
+ --inset:inset 3px 3px 7px rgba(0,0,0,.45),inset -3px -3px 7px rgba(70,100,110,.22)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Onest",ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
-.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
-.glass{background:var(--card);border:1px solid var(--hair);box-shadow:0 10px 30px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-h1{font-size:clamp(26px,7vw,34px);line-height:1.05;margin:4px 0;letter-spacing:-.02em;text-wrap:balance}
-header p{margin:0;color:var(--mut);font-size:14px}
-.live{font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}.live b{color:var(--ok)}
-.badge{font-weight:800;font-size:13px;padding:3px 9px;border-radius:8px;color:#fff;white-space:nowrap}
-.b-s{background:var(--s)}.b-r{background:var(--r)}.b-f{background:var(--f);color:var(--fi)}.b-w{background:var(--hair);color:var(--ink)}
-.gl{display:inline-flex;gap:5px;align-items:baseline;padding:4px 10px;border-radius:10px;font-weight:700;font-size:13px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);white-space:nowrap}.gl b{font-size:17px}
-.gl.chg,.leg .gl.chg{background:#ffd400;color:#1a1a00;border-color:#ffd400}
-.hero{border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.eb{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mut);display:flex;gap:8px;align-items:center}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:p 2s infinite}@keyframes p{50%{opacity:.3}}
-.hm{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-.ht{font-size:clamp(44px,14vw,60px);font-weight:800;letter-spacing:-.04em;line-height:.9}
-.hc{text-align:right;font-weight:700}.hc span{display:block;font-size:12px;font-weight:500;color:var(--mut)}
-.hw{font-size:18px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.hs{color:var(--mut);font-size:14px}
-.hero .gl{background:var(--hair);border-color:var(--hair);align-self:flex-start;font-size:14px}.hero .gl b{font-size:24px}
-.hero .gl.chg{background:#ffd400;color:#1a1a00}
-.dl{font-weight:700;color:var(--bad)}.alert{background:var(--wbg);color:var(--warn);font-weight:600;border-radius:12px;padding:8px 12px;font-size:14px}
-.alert.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
-.check{border-radius:22px;padding:6px}
-.check label{display:flex;gap:12px;align-items:center;padding:10px 12px;cursor:pointer;min-height:44px}
-.check label+label{border-top:1px solid var(--hair)}
-.check input{appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--mut);flex:none;margin:0;display:grid;place-items:center}
-.check input:checked{background:var(--ok);border-color:var(--ok)}
-.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.check .t{font-weight:600;display:block}.check .s{font-size:13px;color:var(--mut)}.check input:checked+span{opacity:.5}
-.sh{font-size:13px;font-weight:700;color:var(--mut);margin:6px 4px 8px}
-.leg{border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;color:#fff;border:1px solid rgba(255,255,255,.25);transition:opacity .3s}
-.leg.s{background:linear-gradient(160deg,#1a8a58,var(--s))}.leg.r{background:linear-gradient(160deg,#f2334a,var(--r))}.leg.f{background:linear-gradient(160deg,#8be22a,var(--f));color:var(--fi)}
-.leg.w{background:var(--card);color:var(--ink);border-color:var(--hair)}
-.leg.f .gl{background:rgba(0,0,0,.08);border-color:rgba(0,0,0,.1)}.leg.w .gl{background:var(--hair)}
-.leg.f .badge{background:rgba(0,0,0,.12);color:var(--fi)}.leg.s .badge,.leg.r .badge{background:rgba(255,255,255,.22)}
-.tm{display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:17px;min-width:56px;gap:14px}
-.tm s{display:block;font-size:12px;font-weight:500;opacity:.75}.tm em{font-style:normal;display:block;background:rgba(255,255,255,.92);color:#c2001a;border-radius:6px;padding:0 5px}
-.tm .a{opacity:.8}
-.bd{display:flex;flex-direction:column;gap:8px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stn{font-weight:650;overflow-wrap:anywhere}
-.mid{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
-.nt{font-size:13px;opacity:.92}.nt.w{font-weight:700}
-.leg.past{opacity:.4}.leg.now{outline:3px solid var(--ok);outline-offset:2px}.leg.cx{outline:3px solid var(--bad);outline-offset:2px}
-.x{display:flex;gap:10px;align-items:center;padding:8px 16px 8px 34px;font-size:13px;color:var(--mut);position:relative;flex-wrap:wrap}
-.x::before{content:"";position:absolute;left:23px;top:0;bottom:0;border-left:2px dotted var(--mut)}
-.x b{color:var(--ink)}.pill{background:var(--wbg);color:var(--warn);font-weight:700;padding:3px 9px;border-radius:999px;font-size:12px}
-.pill.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}.pill.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.end{border-radius:22px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.end span{display:block;font-weight:500;font-size:13px;color:var(--mut)}
-footer{color:var(--mut);font-size:13px;text-align:center}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--txt);font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) calc(46px + env(safe-area-inset-right)) 60px max(18px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:22px}
+.clay{background:var(--bg);border-radius:26px;box-shadow:var(--raise)}
+.num{font-family:var(--num);font-weight:800;letter-spacing:.01em;line-height:.85}
+.lbl{font-size:13px;color:var(--mut);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;box-shadow:var(--raise-s);font-weight:700;font-size:13px;white-space:nowrap;background:var(--bg);color:var(--ink)}
+.pill.hot{background:var(--peach);color:#2b1a12}
+.gl b{font-family:var(--num);font-size:20px;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+
+<style>
+.rail{position:fixed;top:calc(18px + env(safe-area-inset-top));bottom:calc(18px + env(safe-area-inset-bottom));right:calc(14px + env(safe-area-inset-right));width:16px;border-radius:99px;box-shadow:var(--inset);z-index:5}
+.rail .fill{position:absolute;left:5px;right:5px;top:6px;border-radius:9px;background:linear-gradient(var(--peach),var(--peachd));opacity:.55;height:0;transition:height .8s}
+.rail .tick{position:absolute;left:4px;width:8px;height:8px;border-radius:50%;background:var(--bg);box-shadow:var(--raise-s);transform:translateY(-50%)}
+.rail .tick.done{background:var(--peach);box-shadow:none;opacity:.7}
+.rail .dot{position:absolute;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--peach);box-shadow:3px 4px 8px rgba(120,60,20,.4),inset -3px -4px 6px rgba(0,0,0,.18),inset 3px 3px 5px rgba(255,255,255,.45);transform:translateY(-50%);transition:top .8s}
+.rail .pct{position:absolute;right:30px;transform:translateY(-50%);font-family:var(--num);font-weight:800;font-size:17px;color:var(--peachd);background:var(--bg);padding:2px 8px;border-radius:9px;box-shadow:var(--raise-s);white-space:nowrap;transition:top .8s}
+</style>
+<div class="rail" id="rail" aria-label="Reisefortschritt"><div class="fill" id="fill"></div><div class="dot" id="dot"></div><div class="pct" id="pct">0 %</div></div>
+
 <main class="wrap">
-  <header><div><h1 id="title">Reise</h1><p id="sub">Lädt …</p></div><div class="live" id="live"></div></header>
-  <section class="hero glass" id="hero" aria-live="polite"></section>
-  <section class="check glass" id="check"></section>
-  <section id="tl"></section>
-  <footer>Echtzeit von der DB (inkl. FlixTrain), alle 10 Min. aktualisiert. Zeiten mit ≈ sind geschätzt.</footer>
+<style>
+.top h1{margin:0;font:700 15px/1.2 var(--txt);color:var(--mut);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 14px;margin-top:10px}
+.hero .t{font-size:clamp(84px,30vw,128px);color:var(--ink)}
+.hero .t.late{color:var(--bad)}
+.hero .when{text-align:right;padding-bottom:10px}
+.hero .when .num{font-size:30px;color:var(--peachd)}
+.hero .what{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:19px;font-weight:700;color:var(--ink2)}
+.alert{border-radius:16px;padding:10px 14px;font-weight:700;color:#2b1a12;background:var(--peach);box-shadow:var(--raise-s);margin:12px 0 0}
+.next{display:grid;gap:10px;margin-top:16px}
+.nx{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;box-shadow:var(--raise-s)}
+.nx .num{font-size:28px;color:var(--ink2)}
+.nx .num s{display:block;font-size:13px;color:var(--mut);font-family:var(--txt);font-weight:500}
+.nx .num.late{color:var(--bad)}
+.nx b{display:block;font-size:15px}.nx small{color:var(--mut);font-size:13px}
+</style>
+<section class="top" id="top"></section>
+
+<style>
+.mapcard{padding:14px;position:relative}
+.mapcard svg{display:block;width:100%;height:auto}
+.mapcard .cap{position:absolute;left:24px;top:20px;display:flex;gap:8px;flex-wrap:wrap}
+.mapcard .note{font-size:12px;color:var(--mut);text-align:right;margin:6px 6px 0}
+@keyframes pulse{0%{r:9;opacity:.6}100%{r:26;opacity:0}}
+.me-ring{animation:pulse 1.8s ease-out infinite}
+</style>
+<section class="clay mapcard" aria-label="Streckenkarte">
+  <div class="cap" id="mapcap"></div>
+  <svg id="map" viewBox="0 0 400 420" role="img" aria-label="Strecke von Berlin über Frankfurt nach Lang Göns"></svg>
+  <div class="note">Strecke vereinfacht · Umriss: Natural Earth</div>
+</section>
+
+<style>
+.sh{display:flex;justify-content:space-between;align-items:center;margin:4px 4px -6px}
+.sh h2{margin:0;font:700 15px var(--txt);color:var(--mut)}
+.jump{border:0;font:700 13px var(--txt);cursor:pointer;min-height:36px}
+.jump:focus-visible,.check input:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.card{position:sticky;top:calc(12px + env(safe-area-inset-top) + var(--i) * 12px);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:calc(12px + var(--i) * 12px)}
+.card.past{opacity:.85}
+.card.cur{box-shadow:var(--raise),0 0 0 3px var(--peach)}
+.card header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h3{margin:0;font:800 clamp(30px,9vw,40px)/.95 var(--num);letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
+.card .city{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.card .idx{font-family:var(--num);font-weight:800;font-size:15px;color:var(--mut);box-shadow:var(--inset);border-radius:12px;padding:6px 10px}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbox{border-radius:18px;box-shadow:var(--inset);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.tbox .num{font-size:40px;color:var(--ink)}
+.tbox .num.late{color:var(--bad)}
+.tbox s{font-size:13px;color:var(--mut)}
+.tbox .row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.tbox.empty{box-shadow:none;opacity:.5}
+.todo{font-size:15px;font-weight:500;color:var(--ink2);margin:0}
+.warn{font-size:14px;font-weight:700;color:var(--bad);margin:0}
+.mini{border-radius:20px;box-shadow:var(--inset);overflow:hidden;aspect-ratio:16/10;background:var(--bg)}
+.mini svg{display:block;width:100%;height:100%}
+.mini .ph{display:grid;place-items:center;height:100%;font-size:13px;color:var(--mut)}
+</style>
+<div class="sh"><h2>Stationen</h2><button class="jump pill" id="jump" type="button">Zur aktuellen Station</button></div>
+<section class="stack" id="stack"></section>
+
+<style>
+.check{padding:8px}
+.check label{display:flex;gap:14px;align-items:center;padding:12px;cursor:pointer;min-height:48px}
+.check label+label{border-top:1px solid var(--groove)}
+.check input{appearance:none;width:26px;height:26px;border-radius:9px;box-shadow:var(--inset);flex:none;margin:0;display:grid;place-items:center;background:var(--bg)}
+.check input:checked{background:var(--peach);box-shadow:var(--raise-s)}
+.check input:checked::after{content:"";width:7px;height:12px;border:solid #2b1a12;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check .t{font-weight:700;display:block}.check .s{font-size:13px;color:var(--mut)}
+.check input:checked+span{opacity:.5}
+footer{font-size:13px;color:var(--mut);text-align:center}
+</style>
+<div class="sh"><h2>Mitnehmen</h2><span class="lbl" id="cnt"></span></div>
+<section class="clay check" id="check"></section>
+<footer><span id="upd">Echtzeit wird alle 10 Min. aktualisiert. Zeiten mit ≈ sind geschätzt.</span><br>Kartendaten © OpenStreetMap-Mitwirkende</footer>
 </main>
+
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toMin=t=>{const m=/(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null};
+const clean=t=>String(t||"").replace("≈ ","");
 const dur=m=>m>=60?(Math.floor(m/60)+" Std."+(m%60?" "+m%60+" Min.":"")):m+" Min.";
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-let trip=null,live={},updated=null;
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let trip=null,live={},updated=null,de=null;const geo={};
 
 async function getJSON(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
 async function loadAll(){
-  try{
-    const trips=await getJSON("trips.json");
-    const t=today();
+  try{const trips=await getJSON("trips.json");const t=ymd(new Date());
     trip=trips.filter(x=>x.date>=t).sort((a,b)=>a.date<b.date?-1:1)[0]||trips.sort((a,b)=>a.date<b.date?1:-1)[0];
-  }catch(e){if(!trip){$("#sub").textContent="Reiseplan konnte nicht geladen werden.";return}}
-  try{const s=await getJSON("status.json");live=(s[trip.id]||{});updated=s._updated||null}catch(e){}
+  }catch(e){if(!trip){$("#top").innerHTML=`<p class="lbl">Reiseplan konnte nicht geladen werden.</p>`;return}}
+  try{const s=await getJSON("status.json");live=s[trip.id]||{};updated=s._updated||null}catch(e){}
+  if(!de)try{de=await getJSON("geo/de.json")}catch(e){de=[]}
   render();
+  for(const p of trip.places)if(!(p.id in geo)){geo[p.id]=null;getJSON(`geo/${p.id}.json`).then(g=>{geo[p.id]=g;drawMini(p)}).catch(()=>{geo[p.id]=false;drawMini(p)})}
 }
 
-// Echtzeit-Werte für einen Schritt: Abfahrt/Ankunft, Gleis
-function rt(i,kind){return (live.legs||{})[i+"-"+kind]||null}
-function timeCell(plan,info){
-  if(!info||info.cancelled)return esc(plan);
-  if(info.delay>0)return`<s>${esc(plan)}</s><em>${esc(info.time)}</em>`;
-  return esc(plan);
+// ---------- Zeiten mit Echtzeit ----------
+const rt=(i,k)=>i==null?null:(live.legs||{})[i+"-"+k]||null;
+function T(i,k){
+  const s=trip.steps[i];if(!s)return null;
+  const plan=k==="dep"?s.dep:s.arr,r=rt(i,k);
+  const time=r&&!r.cancelled?r.time:clean(plan);
+  const pgl=k==="dep"?s.fromGl:s.toGl,gl=r?.platform||pgl||null;
+  return{plan:clean(plan),approx:String(plan).startsWith("≈"),time,min:toMin(time),late:r&&r.delay>0?r.delay:0,cancel:!!r?.cancelled,gl,glChg:!!(r&&r.plannedPlatform&&r.platform&&r.platform!==r.plannedPlatform),line:s.line,remarks:r?.remarks||[]};
 }
-function glCell(planned,info){
-  const p=info?.platform||planned;if(!p)return"";
-  const chg=info&&info.plannedPlatform&&info.platform&&info.platform!==info.plannedPlatform;
-  return`<span class="gl${chg?" chg":""}">Gl. <b>${esc(p)}</b></span>`;
+function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+function dayState(){const t=ymd(new Date());return t<trip.date?"before":t>trip.date?"after":"today"}
+
+function events(){
+  const ev=[],s0=T(0,"dep");
+  ev.push({min:s0.min,t:s0,title:"Losgehen",sub:"zu Fuß zur "+trip.steps[0].to});
+  trip.places.forEach(p=>{
+    if(p.arrStep>0){const a=T(p.arrStep,"arr");ev.push({min:a.min,t:a,title:"an "+p.name,sub:p.depStep!=null?"Umstieg":p.todo})}
+    if(p.depStep>0){const d=T(p.depStep,"dep"),s=trip.steps[p.depStep];ev.push({min:d.min,t:d,title:s.line+" ab "+p.name,sub:s.dir||""})}
+  });
+  return ev.sort((a,b)=>a.min-b.min);
 }
-const effDep=(s,i)=>toMin(rt(i,"dep")?.time||s.dep);
-const effArr=(s,i)=>toMin(rt(i,"arr")?.time||s.arr);
+function progress(){
+  const st=dayState();if(st==="before")return 0;if(st==="after")return 1;
+  const ev=events(),a=ev[0].min,b=ev.at(-1).min;
+  return Math.max(0,Math.min(1,(nowMin()-a)/(b-a)));
+}
+
+// ---------- Kopf: Als Nächstes ----------
+function renderTop(){
+  const st=dayState(),now=nowMin(),ev=events();
+  const upcoming=st==="before"?ev:st==="after"?[]:ev.filter(e=>e.min>=now);
+  const wd=new Date(trip.date+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
+  let html=`<h1><span>${esc(trip.title)}</span><span>${esc(wd)}</span></h1>`;
+  const bad=Object.values(live.transfers||{}).find(x=>!x.ok);
+  const cx=trip.steps.flatMap((s,i)=>s.k?[T(i,"dep"),T(i,"arr")]:[]).find(t=>t&&t.cancel);
+  if(cx)html+=`<p class="alert">${esc(cx.line)} fällt aus! Alternative in der DB-App suchen.</p>`;
+  else if(bad)html+=`<p class="alert">Anschluss wackelt: nur ${bad.slack} Min. zum Umsteigen</p>`;
+  if(!upcoming.length){$("#top").innerHTML=html+`<div class="hero"><div class="t num">✓</div><div class="what">Angekommen in ${esc(trip.places.at(-1).name)}</div></div>`;return}
+  const e=upcoming[0];
+  let when;
+  if(st==="before"){const days=Math.round((new Date(trip.date+"T12:00")-new Date(ymd(new Date())+"T12:00"))/864e5);when=`<span class="num">${days===1?"Morgen":"In "+days+" Tagen"}</span>`}
+  else when=`<span class="lbl">in</span><br><span class="num">${esc(dur(e.min-now))}</span>`;
+  html+=`<div class="hero"><div class="t num${e.t.late?" late":""}">${esc(e.t.time)}</div><div class="when">${when}</div>
+    <div class="what">${esc(e.title)}${e.t.gl?`<span class="pill gl${e.t.glChg?" hot":""}">Gl. <b>${esc(e.t.gl)}</b></span>`:""}${e.t.late?`<span class="pill hot">+${e.t.late} Min.</span>`:""}</div></div>`;
+  html+=`<div class="next">`+upcoming.slice(1,4).map(x=>`<div class="nx"><span class="num${x.t.late?" late":""}">${x.t.late?`<s>${esc(x.t.plan)}</s>`:""}${x.t.approx?"≈":""}${esc(x.t.time)}</span><span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span>${x.t.gl?`<span class="pill gl${x.t.glChg?" hot":""}">Gl. <b>${esc(x.t.gl)}</b></span>`:"<span></span>"}</div>`).join("")+`</div>`;
+  $("#top").innerHTML=html;
+}
+
+// ---------- Übersichtskarte (Ton-Relief) ----------
+const BB={w:6.9,e:14.9,s:49.35,n:53.25},W=400,H=420;
+function proj([lon,lat]){const k=Math.cos(51*Math.PI/180),sx=W/((BB.e-BB.w)*k),sy=H/(BB.n-BB.s),s=Math.min(sx,sy);
+  return[(lon-BB.w)*k*s+(W-(BB.e-BB.w)*k*s)/2,(BB.n-lat)*s+(H-(BB.n-BB.s)*s)/2]}
+const pathOf=pts=>"M"+pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join("L");
+function routeLen(pts){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return L}
+function pointAt(pts,L,d){for(let i=1;i<pts.length;i++)if(L[i]>=d){const f=(d-L[i-1])/((L[i]-L[i-1])||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*f,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*f]}return pts.at(-1)}
+function rIdx(p){let bi=0,bd=1e9;trip.route.forEach(([lo,la],i)=>{const d=Math.hypot(lo-p.lon,la-p.lat);if(d<bd){bd=d;bi=i}});return bi}
+function mePos(pts,L){
+  const st=dayState(),P=trip.places;
+  if(st==="before")return{xy:pts[rIdx(P[0])],d:0};
+  if(st==="after")return{xy:pts.at(-1),d:L.at(-1)};
+  const now=nowMin();
+  for(let j=0;j<P.length;j++){
+    const p=P[j],ia=rIdx(p),dep=p.depStep!=null?T(p.depStep,"dep").min:1e9;
+    if(now<=dep)return{xy:pts[ia],d:L[ia]};
+    const q=P[j+1];if(!q)break;
+    const ib=rIdx(q),qa=T(q.arrStep,"arr").min;
+    if(now<qa){const f=(now-dep)/((qa-dep)||1),d=L[ia]+(L[ib]-L[ia])*f;return{xy:pointAt(pts,L,d),d}}
+  }
+  return{xy:pts.at(-1),d:L.at(-1)};
+}
+function drawMap(){
+  if(!de)return;
+  const land=pathOf(de.map(proj))+"Z",pts=trip.route.map(proj),L=routeLen(pts),me=mePos(pts,L);
+  let g=`<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--hi)"/><stop offset="1" stop-color="var(--top)"/></linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
+  g+=`<path d="${land}" transform="translate(7,11)" fill="var(--lo)" opacity=".55" filter="url(#soft)"/>`;
+  for(let k=6;k>0;k--)g+=`<path d="${land}" transform="translate(0,${k})" fill="${k>3?"var(--wallR)":"var(--wallL)"}"/>`;
+  g+=`<path d="${land}" fill="url(#lg)" stroke="var(--hi)" stroke-width="1"/>`;
+  const rp=pathOf(pts);
+  g+=`<path d="${rp}" fill="none" stroke="var(--lo)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".5" transform="translate(1,1.5)"/>
+      <path d="${rp}" fill="none" stroke="var(--groove)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${rp}" fill="none" stroke="var(--peach)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${me.d.toFixed(1)} 9999"/>`;
+  const labels={suedkreuz:["Berlin",12,-12,"start"],"ffm-hbf":["Frankfurt",-14,14,"end"],langgoens:["Lang Göns",-14,-6,"end"]};
+  trip.places.forEach(p=>{const [x,y]=proj([p.lon,p.lat]),l=labels[p.id];
+    g+=`<ellipse cx="${x}" cy="${y+3}" rx="7" ry="4" fill="var(--wallR)"/><rect x="${x-7}" y="${y-2}" width="14" height="5" fill="var(--wallR)"/><ellipse cx="${x}" cy="${y-2}" rx="7" ry="4" fill="var(--hi)" stroke="var(--wallL)"/>`;
+    if(l)g+=`<text x="${x+l[1]}" y="${y+l[2]}" text-anchor="${l[3]}" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="14" fill="var(--ink2)">${esc(l[0])}</text>`});
+  const [mx,my]=me.xy;
+  g+=`<circle class="me-ring" cx="${mx}" cy="${my-4}" r="9" fill="var(--peach)"/><circle cx="${mx+1.5}" cy="${my-1}" r="9" fill="var(--lo)" opacity=".5"/><circle cx="${mx}" cy="${my-4}" r="9" fill="var(--peach)" stroke="var(--hi)" stroke-width="2.5"/>`;
+  $("#map").innerHTML=g;
+  $("#mapcap").innerHTML=`<span class="pill">Berlin → ${esc(trip.places.at(-1).name)}</span><span class="pill hot">${Math.round(progress()*100)} %</span>`;
+}
+
+// ---------- Stationskarten mit 3D-Häuserblöcken ----------
+function curIdx(){const st=dayState(),now=nowMin();let cur=-1;
+  if(st==="after")return trip.places.length-1;
+  if(st==="today")trip.places.forEach((p,j)=>{const a=p.arrStep>0?T(p.arrStep,"arr").min:T(0,"dep").min;if(now>=a-5)cur=j});
+  return cur}
+function renderStack(){
+  const P=trip.places,cur=curIdx();
+  $("#stack").innerHTML=P.map((p,j)=>{
+    const a=p.arrStep>0?T(p.arrStep,"arr"):null,d=p.depStep!=null?T(p.depStep,"dep"):null,ds=p.depStep!=null?trip.steps[p.depStep]:null;
+    const box=(lab,t,extra)=>t?`<div class="tbox"><span class="lbl">${lab}</span><span class="num${t.late?" late":""}">${t.approx?"≈":""}${esc(t.time)}</span>${t.late?`<s>${esc(t.plan)}</s>`:""}<div class="row">${extra||""}${t.gl?`<span class="pill gl${t.glChg?" hot":""}">Gl. <b>${esc(t.gl)}</b></span>`:""}</div></div>`:`<div class="tbox empty"><span class="lbl">${lab}</span><span class="num">–</span></div>`;
+    const rem=[...(a?.remarks||[]),...(d?.remarks||[])];
+    return`<article class="clay card${j<cur?" past":j===cur?" cur":""}" id="pl-${esc(p.id)}" style="--i:${j}">
+      <header><div><div class="city">${esc(p.city)}</div><h3>${esc(p.name)}</h3></div><span class="idx">${j+1}/${P.length}</span></header>
+      <div class="times">${box("Ankunft",a)}${box("Abfahrt",d,ds?`<span class="pill">${esc(ds.line)}</span>`:"")}</div>
+      ${d?.cancel?`<p class="warn">${esc(ds.line)} fällt aus! Alternative in der DB-App suchen.</p>`:""}
+      ${rem.map(r=>`<p class="warn">⚠ ${esc(r)}</p>`).join("")}
+      <p class="todo">${esc(p.todo)}${ds?.seat?` <b>${esc(ds.seat)}</b>`:""}</p>
+      <div class="mini" id="mini-${esc(p.id)}"><div class="ph">Karte lädt …</div></div>
+    </article>`}).join("");
+  P.forEach(drawMini);
+  $("#jump").hidden=cur<0;
+  $("#jump").onclick=()=>document.getElementById("pl-"+P[Math.max(0,cur)].id)?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function drawMini(p){
+  const box=document.getElementById("mini-"+p.id);if(!box)return;
+  const g=geo[p.id];
+  if(g===false){box.innerHTML=`<div class="ph">Keine Kartendaten</div>`;return}
+  if(!g)return;
+  const r=g.r||260,VW=2*r,VH=Math.round(r*1.25),ox=r,oy=VH/2+14,E=2.8;
+  const P=pts=>pts.map(([x,y])=>`${(x+ox).toFixed(0)},${(y+oy).toFixed(0)}`).join(" ");
+  const inView=pts=>pts.some(([x,y])=>Math.abs(x)<r+10&&Math.abs(y)<VH/2+40);
+  let s=`<rect width="${VW}" height="${VH}" fill="var(--bg)"/>`;
+  for(const gr of g.green||[])if(inView(gr))s+=`<polygon points="${P(gr)}" fill="var(--green)" opacity=".7"/>`;
+  for(const rd of g.roads||[])if(inView(rd.p))s+=`<polyline points="${P(rd.p)}" fill="none" stroke="var(--road)" stroke-width="${rd.w>1?12:7}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for(const rl of g.rails||[])if(inView(rl))s+=`<polyline points="${P(rl)}" fill="none" stroke="var(--rail)" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+  for(const pf of g.platforms||[])if(inView(pf))s+=`<polygon points="${P(pf)}" fill="var(--top)" stroke="var(--wallR)" stroke-width="1.5"/>`;
+  const bs=(g.buildings||[]).filter(b=>inView(b.p)).map(b=>({...b,my:Math.max(...b.p.map(q=>q[1]))})).sort((a,b)=>a.my-b.my);
+  for(const b of bs){
+    const h=b.h*E,pts=b.p;
+    s+=`<polygon points="${P(pts.map(([x,y])=>[x+h*.4,y+h*.3]))}" fill="var(--lo)" opacity=".3"/>`;
+    for(let i=0;i<pts.length-1;i++){const [x1,y1]=pts[i],[x2,y2]=pts[i+1];
+      // nur Wände zeigen, die nach unten (zum Betrachter) zeigen
+      const ex=x2-x1,ey=y2-y1,len=Math.hypot(ex,ey)||1,ny=ex/len*(cw(pts)?-1:1);
+      if(ny<=0.02)continue;
+      const nx=-ey/len*(cw(pts)?-1:1);
+      s+=`<polygon points="${P([[x1,y1],[x2,y2],[x2,y2-h],[x1,y1-h]])}" fill="${nx>0.3?"var(--wallR)":nx<-0.3?"var(--wallL)":"var(--wallB)"}"/>`}
+    s+=`<polygon points="${P(pts.map(([x,y])=>[x,y-h]))}" fill="var(--top)" stroke="var(--hi)" stroke-width="1"/>`;
+  }
+  s+=`<g transform="translate(${ox},${oy})"><ellipse cx="4" cy="5" rx="18" ry="8" fill="var(--lo)" opacity=".5"/>
+     <path d="M0,0 C-15,-17 -15,-36 0,-38 C15,-36 15,-17 0,0Z" fill="var(--peach)" stroke="var(--hi)" stroke-width="3"/><circle cx="0" cy="-25" r="5.5" fill="var(--hi)"/></g>`;
+  box.innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Umgebung ${esc(p.name)}">${s}</svg>`;
+}
+// Umlaufsinn eines Polygons (Bildschirmkoordinaten, y nach unten)
+function cw(pts){let a=0;for(let i=0;i<pts.length-1;i++)a+=pts[i][0]*pts[i+1][1]-pts[i+1][0]*pts[i][1];return a>0}
+
+// ---------- Fortschritts-Rille ----------
+function renderRail(){
+  const pr=progress(),rail=$("#rail"),h=rail.clientHeight-12;
+  rail.querySelectorAll(".tick").forEach(t=>t.remove());
+  const ev=events(),a=ev[0].min,b=ev.at(-1).min,now=nowMin(),st=dayState();
+  trip.places.forEach(p=>{const m=p.arrStep>0?T(p.arrStep,"arr").min:a,t=document.createElement("div");
+    t.className="tick"+((st==="after"||st==="today"&&now>=m)?" done":"");t.style.top=(6+h*(m-a)/(b-a))+"px";rail.appendChild(t)});
+  const y=6+h*pr;$("#dot").style.top=y+"px";$("#fill").style.height=Math.max(0,y-6)+"px";
+  $("#pct").style.top=y+"px";$("#pct").textContent=Math.round(pr*100)+" %";
+}
+
+function renderCheck(){
+  const c=trip.checklist||[];let n=0;
+  $("#check").innerHTML=c.map((x,i)=>{let on=false;try{on=localStorage.getItem(trip.id+"-c"+i)==="1"}catch(e){}n+=on;
+    return`<label for="c${i}"><input type="checkbox" id="c${i}" data-i="${i}"${on?" checked":""}><span><span class="t">${esc(x[0])}</span><span class="s">${esc(x[1])}</span></span></label>`}).join("");
+  $("#cnt").textContent=`${n} von ${c.length}`;
+}
 
 function render(){
-  if(!trip)return;
-  document.title=trip.title;
-  $("#title").textContent=trip.title;$("#sub").textContent=trip.subtitle||"";
-  if(updated){const u=new Date(updated);$("#live").innerHTML=`<b>●</b> Echtzeit<br>Stand ${u.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}`}
-
-  // Checkliste
-  $("#check").innerHTML=(trip.checklist||[]).map((c,i)=>{let on=false;try{on=localStorage.getItem(trip.id+"-c"+i)==="1"}catch(e){}
-    return`<label for="c${i}"><input type="checkbox" id="c${i}" data-i="${i}"${on?" checked":""}><span><span class="t">${esc(c[0])}</span><span class="s">${esc(c[1])}</span></span></label>`}).join("");
-
-  const d=new Date(),now=d.getHours()*60+d.getMinutes(),t=today(),isToday=t===trip.date,isPast=t>trip.date;
-  const steps=trip.steps,legs=[];
-  const tr=live.transfers||{};
-  $("#tl").innerHTML=`<div class="sh">Ablauf</div>`+steps.map((s,i)=>{
-    if(s.x!=null){
-      // Umstieg: live berechnen, falls ein überwachter Umstieg hier liegt
-      const prev=steps.slice(0,i).map((q,j)=>[q,j]).reverse().find(([q])=>q.k),next=steps.slice(i+1).map((q,j)=>[q,j+i+1]).find(([q])=>q.k);
-      let liveT=null;for(const k in tr){const [a]=k.split(">");if(+a.split("-")[0]===prev?.[1])liveT=tr[k]}
-      const pill=liveT?`<span class="pill ${liveT.ok?"ok":"bad"}">${liveT.ok?"Anschluss klappt":"Anschluss wackelt"} · ${liveT.slack} Min. bis zur Abfahrt</span>`:"";
-      return`<div class="x">${s.tight?`<span class="pill">${esc(s.x)} Umstieg</span>`:`<span><b>${esc(s.x)}</b> Puffer</span>`}<span>${esc(s.text)}</span>${pill}</div>`}
-    if(s.end){const a=rt(steps.findLastIndex(q=>q.k),"arr");return`<div class="x"></div><div class="end glass"><div>${esc(s.text)}<span>${esc(s.sub)}</span></div><div>${a&&a.delay>0?`<span class="dl">${esc(a.time)}</span>`:esc(s.at)}</div></div>`}
-    legs.push([s,i]);
-    const dI=rt(i,"dep"),aI=rt(i,"arr"),cx=dI?.cancelled||aI?.cancelled;
-    let st="";if(isPast)st="past";else if(isToday){if(now>=effArr(s,i))st="past";else if(now>=effDep(s,i))st="now"}
-    if(cx)st+=" cx";
-    const rem=[...new Set([...(dI?.remarks||[]),...(aI?.remarks||[])])];
-    return`<article class="leg ${s.k} ${st}"><div class="tm"><span>${timeCell(s.dep,dI)}</span><span class="a">${timeCell(s.arr,aI)}</span></div><div class="bd">
-      <div class="row"><span class="stn">${esc(s.from)}</span>${glCell(s.fromGl,dI)}</div>
-      <div class="mid"><span class="badge b-${s.k}">${esc(s.line)}</span>${s.dir?`<span>${esc(s.dir)}</span>`:""}</div>
-      ${cx?`<div class="nt w">Fällt aus! Alternative in der DB-App suchen.</div>`:""}
-      ${s.note?`<div class="nt">${s.note}</div>`:""}
-      ${rem.map(r=>`<div class="nt w">⚠︎ ${esc(r)}</div>`).join("")}
-      <div class="row"><span class="stn">${esc(s.to)}</span>${glCell(s.toGl,aI)}</div></div></article>`}).join("");
-
-  // Hero: nächster Schritt mit Echtzeit
-  const h=$("#hero");
-  if(isPast){h.innerHTML=`<div class="eb">Reise erledigt</div><div class="hw">Angekommen ✓</div>`;return}
-  const [f0]=legs[0];
-  if(!isToday){
-    const days=Math.round((new Date(trip.date+"T12:00")-new Date(t+"T12:00"))/864e5);
-    const wd=new Date(trip.date+"T12:00").toLocaleDateString("de-DE",{weekday:"long"});
-    h.innerHTML=`<div class="eb">${esc(wd)} · ${days===1?"morgen":"in "+days+" Tagen"}</div>
-     <div class="hm"><div class="ht">${esc(f0.dep.replace("≈ ",""))}</div><div class="hc">Losgehen<span>${esc(trip.date.split("-").reverse().join("."))}</span></div></div>
-     <div class="hw">${esc(f0.line)}: ${esc(f0.from)} → ${esc(f0.to)}</div>`;return}
-  let tgt=null,ride=false;
-  for(const [s,i] of legs){if(now<effDep(s,i)){tgt=[s,i];break}if(now<effArr(s,i)){tgt=[s,i];ride=true;break}}
-  if(!tgt){const e=steps.find(q=>q.end);h.innerHTML=`<div class="eb">Geschafft</div><div class="hw">${esc(e?.text||"Angekommen")} ✓</div>`;return}
-  const [s,i]=tgt,dI=rt(i,"dep"),aI=rt(i,"arr");
-  const tm=ride?(aI?.time||s.arr):(dI?.time||s.dep),left=toMin(tm)-now;
-  const delay=(ride?aI:dI)?.delay;
-  const nx=legs[legs.findIndex(([,j])=>j===i)+1];
-  const bad=Object.values(tr).find(x=>!x.ok);
-  h.innerHTML=`<div class="eb"><span class="dot"></span>${ride?"Unterwegs":"Als Nächstes"}</div>
-   ${dI?.cancelled?`<div class="alert bad">${esc(s.line)} fällt aus! Alternative in der DB-App suchen.</div>`:""}
-   ${bad?`<div class="alert bad">Anschluss wackelt: nur ${bad.slack} Min. zum Umsteigen</div>`:""}
-   <div class="hm"><div class="ht">${esc(tm.replace("≈ ",""))}</div><div class="hc">${ride?"noch":"in"} ${dur(Math.max(0,left))}<span>${delay>0?`<span class="dl">+${delay} Min.</span>`:ride?"bis "+esc(s.to):"Abfahrt"}</span></div></div>
-   <div class="hw"><span class="badge b-${s.k}">${esc(s.line)}</span>${ride?"bis "+esc(s.to):"ab "+esc(s.from)}</div>
-   ${ride&&nx?`<div class="hs">Dann ${esc(nx[0].line)} um ${esc(rt(nx[1],"dep")?.time||nx[0].dep)}</div>`:`<div class="hs">nach ${esc(s.to)} · an ${esc(aI?.time||s.arr)}</div>`}
-   ${ride?glCell(s.toGl,aI):glCell(s.fromGl,dI)}`;
+  if(!trip)return;document.title=trip.title;
+  renderTop();drawMap();renderStack();renderRail();renderCheck();
+  if(updated){const u=new Date(updated);$("#upd").textContent=`Echtzeit, Stand ${u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}. Zeiten mit ≈ sind geschätzt.`}
 }
-
-$("#check").addEventListener("change",e=>{try{localStorage.setItem(trip.id+"-c"+e.target.dataset.i,e.target.checked?"1":"0")}catch(_){}});
-loadAll();setInterval(loadAll,60000);setInterval(render,30000);
+$("#check").addEventListener("change",e=>{try{localStorage.setItem(trip.id+"-c"+e.target.dataset.i,e.target.checked?"1":"0")}catch(_){}renderCheck()});
+const ro=new ResizeObserver(()=>{if(trip)renderRail()});ro.observe($("#rail"));
+loadAll();setInterval(loadAll,60000);setInterval(()=>{if(trip){renderTop();drawMap();renderRail()}},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAll()});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }

@@ -1,5 +1,5 @@
 // Offline-Fallback: Seite aus dem Cache, Daten immer zuerst frisch aus dem Netz.
-const C = "reise-v1";
+const C = "reise-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "trips.json", "status.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(self.clients.claim()); });
