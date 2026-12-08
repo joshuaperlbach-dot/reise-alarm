@@ -1,10 +1,10 @@
-name: Flix-Daten testen
+name: Hosting testen
 on: workflow_dispatch
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 tools/flix_probe.py
-        env: { FLIX_ORDER: "3420375335" }
+      - run: |
+          for u in https://raw.githack.com/joshuaperlbach-dot/reise-alarm/main/docs/index.html https://raw.githack.com/joshuaperlbach-dot/reise-alarm/main/docs/status.json https://cdn.jsdelivr.net/gh/joshuaperlbach-dot/reise-alarm@main/docs/index.html; do
+            echo "== $u"; curl -sI -L "$u" | grep -i "^HTTP\|content-type\|cache-control"; done
