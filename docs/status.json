@@ -48,8 +48,8 @@
     "cancelled": false,
     "delay": null,
     "planned": "2026-12-20T14:14:00+01:00",
-    "plannedPlatform": null,
-    "platform": null,
+    "plannedPlatform": "7",
+    "platform": "7",
     "real": "2026-12-20T14:14:00+01:00",
     "remarks": [],
     "time": "14:14"
@@ -58,8 +58,8 @@
     "cancelled": false,
     "delay": null,
     "planned": "2026-12-20T09:58:00+01:00",
-    "plannedPlatform": null,
-    "platform": null,
+    "plannedPlatform": "5",
+    "platform": "5",
     "real": "2026-12-20T09:58:00+01:00",
     "remarks": [],
     "time": "09:58"
@@ -73,5 +73,5 @@
    }
   }
  },
- "_updated": "2026-12-08T23:24:01+01:00"
+ "_updated": "2026-12-19T20:15:37+01:00"
 }
