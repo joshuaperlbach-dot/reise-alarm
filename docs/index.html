@@ -103,7 +103,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--txt);fo
 </style>
 <section class="clay mapcard" id="mapcard" aria-label="Streckenkarte, tippen zum Umschalten zwischen Übersicht und Nahansicht" role="button" tabindex="0">
   <div class="cap" id="mapcap"></div>
-  <svg id="map" viewBox="0 0 400 420" role="img" aria-label="Strecke von Berlin über Frankfurt nach Lang Göns"></svg>
+  <svg id="map" viewBox="0 0 400 420" role="img" aria-label="Strecke von Berlin über Frankfurt nach Gießen"></svg>
   <div class="note" id="mapnote">Umriss: Natural Earth</div>
 </section>
 
@@ -291,7 +291,7 @@ function drawMap(){
       <path d="${rp}" fill="none" stroke="var(--peach)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${me.d.toFixed(1)} 9999"/>`;
   for(const s of (Object.values(live.flix||{})[0]||{}).stops||[]){if(!s.lat||trip.places.some(p=>Math.abs(p.lat-s.lat)<.05&&Math.abs(p.lon-s.lon)<.05))continue;
     const [x,y]=proj([s.lon,s.lat]);g+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--hi)" stroke="var(--wallR)" stroke-width="2"/><text x="${x+8}" y="${y+4}" font-family="Instrument Sans,sans-serif" font-size="12" font-weight="600" fill="var(--mut)">${esc(s.name)}</text>`}
-  const labels={suedkreuz:["Berlin",12,-12,"start"],"ffm-hbf":["Frankfurt",-14,14,"end"],langgoens:["Lang Göns",-14,-6,"end"]};
+  const labels={suedkreuz:["Berlin",12,-12,"start"],"ffm-hbf":["Frankfurt",-14,14,"end"],giessen:["Gießen",-14,-6,"end"],langgoens:["Lang Göns",-14,-6,"end"]};
   trip.places.forEach(p=>{const [x,y]=proj([p.lon,p.lat]),l=labels[p.id];
     g+=`<ellipse cx="${x}" cy="${y+3}" rx="7" ry="4" fill="var(--wallR)"/><rect x="${x-7}" y="${y-2}" width="14" height="5" fill="var(--wallR)"/><ellipse cx="${x}" cy="${y-2}" rx="7" ry="4" fill="var(--hi)" stroke="var(--wallL)"/>`;
     if(l)g+=`<text x="${x+l[1]}" y="${y+l[2]}" text-anchor="${l[3]}" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="14" fill="var(--ink2)">${esc(l[0])}</text>`});
