@@ -7,19 +7,19 @@
   "checklist": [
    [
     "Deutschlandticket",
-    "für Ringbahn, S-Bahn Frankfurt und RB37"
+    "für S-Bahn Frankfurt und RB37"
    ],
    [
-    "FlixTrain-Ticket",
-    "09:58 ab Südkreuz · Wagen 1, Platz 5B"
+    "FlixTrain 11:37 ab Spandau",
+    "Gleis 6 · Wagen 4, Platz 14A · Anzeige: Richtung Stuttgart!"
    ],
    [
     "Eltern Bescheid geben",
-    "Ankunft Langgöns 15:17, Gleis 3"
+    "neue Ankunft Langgöns ca. 17:17"
    ],
    [
     "Wasser, Snacks, Ladekabel",
-    "für gut 4 Std. FlixTrain"
+    "für 4,5 Std. FlixTrain"
    ]
   ],
   "route": [
@@ -87,7 +87,17 @@
     "lon": 13.3653,
     "arrStep": 1,
     "depStep": 3,
-    "todo": "Runter zu den Fernbahngleisen, Gleis auf der Tafel prüfen."
+    "todo": "Hier in den falschen FLX10 (Richtung Hamburg) gestiegen."
+   },
+   {
+    "id": "spandau",
+    "name": "Spandau",
+    "city": "Berlin",
+    "lat": 52.5345,
+    "lon": 13.1975,
+    "arrStep": 3,
+    "depStep": 5,
+    "todo": "Gleis 6, FLX10 Richtung Stuttgart Hbf. Auf die Zielanzeige achten."
    },
    {
     "id": "ffm-sued",
@@ -95,8 +105,8 @@
     "city": "Frankfurt",
     "lat": 50.0999,
     "lon": 8.6859,
-    "arrStep": 3,
-    "depStep": 5,
+    "arrStep": 5,
+    "depStep": 7,
     "todo": "Runter zur S-Bahn, S3–S6 Richtung Hauptbahnhof."
    },
    {
@@ -105,9 +115,9 @@
     "city": "Frankfurt",
     "lat": 50.1071,
     "lon": 8.6638,
-    "arrStep": 5,
-    "depStep": 7,
-    "todo": "Aus dem Tiefbahnhof hoch in die Halle, zu Gleis 15."
+    "arrStep": 7,
+    "depStep": 9,
+    "todo": "Hoch in die Halle, RB37 Richtung Gießen, Gleis auf der Tafel."
    },
    {
     "id": "langgoens",
@@ -115,7 +125,7 @@
     "city": "Langgöns",
     "lat": 50.4975,
     "lon": 8.667,
-    "arrStep": 7,
+    "arrStep": 9,
     "todo": "Gleis 3. Eltern holen dich ab."
    }
   ],
@@ -131,7 +141,7 @@
    {
     "k": "s",
     "line": "Ringbahn",
-    "dir": "S41/S42 · alle 5–10 Min.",
+    "dir": "S41/S42",
     "from": "Schönhauser Allee",
     "to": "Südkreuz",
     "dep": "≈ 09:15",
@@ -139,22 +149,33 @@
    },
    {
     "x": "≈ 16 Min.",
-    "text": "Fernbahngleise unten"
+    "text": "Fernbahngleise"
    },
    {
     "k": "f",
     "line": "FLX10",
-    "dir": "Richtung Basel Bad Bf",
+    "dir": "falscher Zug, Richtung Hamburg",
     "from": "Berlin Südkreuz",
-    "to": "Frankfurt Süd",
+    "to": "Berlin-Spandau",
     "dep": "09:58",
-    "arr": "14:14",
-    "seat": "Wagen 1 · Platz 5B",
-    "flix": {
-     "order": "3420375335",
-     "from": "Südkreuz",
-     "to": "Frankfurt Süd"
-    }
+    "arr": "10:20"
+   },
+   {
+    "x": "77 Min.",
+    "text": "neu gebucht"
+   },
+   {
+    "k": "f",
+    "line": "FLX10",
+    "dir": "Richtung Stuttgart Hbf · über Südkreuz, Halle, Erfurt",
+    "from": "Berlin-Spandau",
+    "fromGl": "6",
+    "to": "Frankfurt Süd",
+    "toGl": "7",
+    "dep": "11:37",
+    "arr": "16:06",
+    "seat": "Wagen 4 · Platz 14A",
+    "routeFile": "route-2026-12-20-langgoens-3.json"
    },
    {
     "x": "≈ 6 Min.",
@@ -167,40 +188,30 @@
     "dir": "S3 / S4 / S5 / S6",
     "from": "Frankfurt Süd",
     "to": "Frankfurt Hbf (tief)",
-    "dep": "≈ 14:20",
-    "arr": "≈ 14:26"
+    "dep": "≈ 16:12",
+    "arr": "≈ 16:18"
    },
    {
-    "x": "≈ 7 Min.",
-    "tight": true,
-    "text": "hoch zu Gleis 15"
+    "x": "≈ 15 Min.",
+    "text": "hoch in die Halle, Gleis auf der Tafel"
    },
    {
     "k": "r",
     "line": "RB37",
-    "dir": "Richtung Gießen · Zug 24620",
+    "dir": "Richtung Gießen · Zeit in DB-App prüfen",
     "from": "Frankfurt Hbf",
-    "fromGl": "15",
     "to": "Lang Göns",
     "toGl": "3",
-    "dep": "14:33",
-    "arr": "15:17"
+    "dep": "≈ 16:33",
+    "arr": "≈ 17:17"
    },
    {
     "end": true,
-    "at": "15:17",
+    "at": "≈ 17:17",
     "text": "Eltern holen dich ab",
     "sub": "Lang Göns, Gleis 3"
    }
   ],
-  "transfers": [
-   {
-    "from": "3-arr",
-    "to": "7-dep",
-    "min": 13,
-    "label": "Frankfurt Süd → RB37 ab Hbf",
-    "fallback": "Nächste RB37/RE30 Richtung Gießen in der DB-App suchen und den Eltern Bescheid geben."
-   }
-  ]
+  "transfers": []
  }
 ]

@@ -177,8 +177,9 @@ async function loadAll(){
   }catch(e){if(!trip){$("#top").innerHTML=`<p class="lbl">Reiseplan konnte nicht geladen werden.</p>`;return}}
   try{const s=await getJSON("status.json");live=s[trip.id]||{};updated=s._updated||null}catch(e){}
   if(!de)try{de=await getJSON("geo/de.json")}catch(e){de=[]}
-  if(flixRoute===null){const fi=trip.steps.findIndex(s=>s.flix);flixRoute=false;
-    if(fi>=0)try{flixRoute=await getJSON(`geo/route-${trip.id}-${fi}.json`)}catch(e){}}
+  if(flixRoute===null){const fs=trip.steps.find(s=>s.routeFile)||null,fi=trip.steps.findIndex(s=>s.flix);flixRoute=false;
+    if(fs)try{flixRoute=await getJSON("geo/"+fs.routeFile)}catch(e){}
+    else if(fi>=0)try{flixRoute=await getJSON(`geo/route-${trip.id}-${fi}.json`)}catch(e){}}
   render();
   for(const p of trip.places)if(!(p.id in geo)){geo[p.id]=null;getJSON(`geo/${p.id}.json`).then(g=>{geo[p.id]=g;drawMap()}).catch(()=>{geo[p.id]=false;drawMap()})}
 }
@@ -260,7 +261,7 @@ function mePos(pts,L,R){
 }
 function fullRoute(){
   if(!flixRoute||!flixRoute.length)return trip.route;
-  const P=trip.places,before=P.slice(0,2).map(p=>[p.lon,p.lat]),after=P.slice(2).map(p=>[p.lon,p.lat]);
+  const P=trip.places,i0=P.findIndex(p=>p.id==="ffm-sued"),before=P.slice(0,i0).map(p=>[p.lon,p.lat]),after=P.slice(i0).map(p=>[p.lon,p.lat]);
   return[...before,...flixRoute,...after];
 }
 let mapOverride=null; // null = automatisch, "far" = Übersicht, sonst Orts-ID
