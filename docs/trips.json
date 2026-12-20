@@ -2,7 +2,7 @@
  {
   "id": "2026-12-20-langgoens",
   "date": "2026-12-20",
-  "title": "Berlin → Gießen",
+  "title": "Berlin → Langgöns",
   "subtitle": "Sonntag, 20. Dezember",
   "checklist": [
    [
@@ -15,7 +15,7 @@
    ],
    [
     "Eltern Bescheid geben",
-    "neue Ankunft Gießen ca. 17:26"
+    "Ankunft Langgöns ca. 17:17, Gleis 3"
    ],
    [
     "Wasser, Snacks, Ladekabel",
@@ -120,13 +120,13 @@
     "todo": "Hoch in die Halle, RB37 Richtung Gießen, Gleis auf der Tafel."
    },
    {
-    "id": "giessen",
-    "name": "Gießen",
-    "city": "Gießen",
-    "lat": 50.5795,
-    "lon": 8.6625,
+    "id": "langgoens",
+    "name": "Lang Göns",
+    "city": "Langgöns",
+    "lat": 50.4975,
+    "lon": 8.667,
     "arrStep": 9,
-    "todo": "Endstation der RB37."
+    "todo": "Gleis 3. Eltern holen dich ab."
    }
   ],
   "steps": [
@@ -200,15 +200,16 @@
     "line": "RB37",
     "dir": "Richtung Gießen · Zeit in DB-App prüfen",
     "from": "Frankfurt Hbf",
-    "to": "Gießen",
+    "to": "Lang Göns",
     "dep": "≈ 16:33",
-    "arr": "≈ 17:26"
+    "arr": "≈ 17:17",
+    "toGl": "3"
    },
    {
     "end": true,
-    "at": "≈ 17:26",
-    "text": "Angekommen in Gießen",
-    "sub": "Gießen Hbf"
+    "at": "≈ 17:17",
+    "text": "Eltern holen dich ab",
+    "sub": "Lang Göns, Gleis 3"
    }
   ],
   "transfers": []
