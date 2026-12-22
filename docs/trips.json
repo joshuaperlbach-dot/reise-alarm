@@ -222,7 +222,7 @@
   "checklist": [
    [
     "Deutschlandticket",
-    "für RE40, S5 und den Heimweg in Berlin"
+    "für RB37, S6 und den Heimweg in Berlin"
    ],
    [
     "FlixTrain-Ticket",
@@ -263,7 +263,7 @@
     "lat": 50.4975,
     "lon": 8.667,
     "depStep": 0,
-    "todo": "Gleis 1, RE40 Richtung Frankfurt Hbf."
+    "todo": "Gleis 1, RB37 Richtung Frankfurt Hbf."
    },
    {
     "id": "ffm-west",
@@ -273,7 +273,7 @@
     "lon": 8.6393,
     "arrStep": 0,
     "depStep": 2,
-    "todo": "Von Gleis 5 rüber zu Gleis 2, S5 Richtung Frankfurt Süd."
+    "todo": "Von Gleis 5 rüber zu Gleis 3, S6 Richtung Langen. Verpasst? S5 ≈ 11:35 von Gleis 2 reicht auch noch."
    },
    {
     "id": "ffm-sued",
@@ -283,7 +283,7 @@
     "lon": 8.6859,
     "arrStep": 2,
     "depStep": 4,
-    "todo": "Über eine Stunde Zeit. FLX10 Richtung Hamburg, Gleis auf der Tafel."
+    "todo": "17 Min. bis zum Flix. FLX10 Richtung Hamburg, Gleis auf der Tafel."
    },
    {
     "id": "berlin-hbf",
@@ -299,33 +299,34 @@
   "steps": [
    {
     "k": "r",
-    "line": "RE40",
-    "dir": "Richtung Frankfurt Hbf · Zug 15109",
+    "line": "RB37",
+    "dir": "Richtung Frankfurt Hbf · Zug 24613",
     "from": "Lang Göns",
     "fromGl": "1",
     "to": "Frankfurt West",
     "toGl": "5",
-    "dep": "09:54",
-    "arr": "10:26"
+    "dep": "10:41",
+    "arr": "11:20"
    },
    {
-    "x": "9 Min.",
-    "text": "Gleis 5 → Gleis 2"
+    "x": "5 Min.",
+    "tight": true,
+    "text": "Gleis 5 → Gleis 3 · sonst S5 ≈ 11:35 von Gleis 2"
    },
    {
     "k": "s",
-    "line": "S5",
-    "dir": "Richtung Frankfurt Süd",
+    "line": "S6",
+    "dir": "Richtung Langen (Hess)",
     "from": "Frankfurt West",
-    "fromGl": "2",
+    "fromGl": "3",
     "to": "Frankfurt Süd",
     "toGl": "1",
-    "dep": "10:35",
-    "arr": "10:52"
+    "dep": "11:25",
+    "arr": "11:42"
    },
    {
-    "x": "67 Min.",
-    "text": "Zeit für einen Kaffee"
+    "x": "17 Min.",
+    "text": "hoch zu den Fernbahngleisen, Gleis auf der Tafel"
    },
    {
     "k": "f",
