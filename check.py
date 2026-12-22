@@ -105,7 +105,7 @@ def call_info(call, kind, ride_dev):
 
 def match(call, name):
     n = (call.get("stop") or {}).get("name", "").lower()
-    return all(w in n for w in name.lower().replace("(", " ").replace(")", " ").split())
+    return any(all(w in n for w in alt.lower().replace("(", " ").replace(")", " ").split()) for alt in name.split("|"))
 
 
 def flix_live(step):
@@ -263,6 +263,14 @@ def main():
     trips = load(TRIPS_FILE, [])
     state = load(STATE_FILE, {})
     status = load(STATUS_FILE, {})
+
+    if "--active" in sys.argv:
+        for trip in trips:
+            d = date.fromisoformat(trip["date"])
+            steps = [s for s in trip["steps"] if s.get("k")]
+            if d == now.date() and at(d, steps[0]["dep"]) - timedelta(minutes=WINDOW_BEFORE) <= now <= at(d, steps[-1]["arr"]) + timedelta(minutes=WINDOW_AFTER):
+                sys.exit(0)
+        sys.exit(1)
 
     if "--route" in sys.argv:
         for trip in trips:

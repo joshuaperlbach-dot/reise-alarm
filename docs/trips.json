@@ -213,5 +213,155 @@
    }
   ],
   "transfers": []
+ },
+ {
+  "id": "2026-12-28-berlin",
+  "date": "2026-12-28",
+  "title": "Langgöns → Berlin",
+  "subtitle": "Montag, 28. Dezember",
+  "checklist": [
+   [
+    "Deutschlandticket",
+    "für RE40, S5 und den Heimweg in Berlin"
+   ],
+   [
+    "FlixTrain-Ticket",
+    "11:59 ab Frankfurt Süd · Wagen 4, Platz 3B · Anzeige: Richtung Hamburg"
+   ],
+   [
+    "Ladekabel, Wasser, Snacks",
+    "4 Std. FlixTrain"
+   ],
+   [
+    "Nichts bei den Eltern vergessen",
+    "Ladegerät, Schlüssel"
+   ]
+  ],
+  "route": [
+   [
+    8.667,
+    50.4975
+   ],
+   [
+    8.6393,
+    50.1191
+   ],
+   [
+    8.6859,
+    50.0999
+   ],
+   [
+    13.3695,
+    52.5251
+   ]
+  ],
+  "places": [
+   {
+    "id": "langgoens",
+    "name": "Lang Göns",
+    "city": "Langgöns",
+    "lat": 50.4975,
+    "lon": 8.667,
+    "depStep": 0,
+    "todo": "Gleis 1, RE40 Richtung Frankfurt Hbf."
+   },
+   {
+    "id": "ffm-west",
+    "name": "Frankfurt West",
+    "city": "Frankfurt",
+    "lat": 50.1191,
+    "lon": 8.6393,
+    "arrStep": 0,
+    "depStep": 2,
+    "todo": "Von Gleis 5 rüber zu Gleis 2, S5 Richtung Frankfurt Süd."
+   },
+   {
+    "id": "ffm-sued",
+    "name": "Frankfurt Süd",
+    "city": "Frankfurt",
+    "lat": 50.0999,
+    "lon": 8.6859,
+    "arrStep": 2,
+    "depStep": 4,
+    "todo": "Über eine Stunde Zeit. FLX10 Richtung Hamburg, Gleis auf der Tafel."
+   },
+   {
+    "id": "berlin-hbf",
+    "name": "Berlin Hbf",
+    "city": "Berlin",
+    "lat": 52.5251,
+    "lon": 13.3695,
+    "arrStep": 4,
+    "depStep": 6,
+    "todo": "Raus zur Tram, M10 Richtung Warschauer Straße bis Prenzlauer Berg."
+   }
+  ],
+  "steps": [
+   {
+    "k": "r",
+    "line": "RE40",
+    "dir": "Richtung Frankfurt Hbf · Zug 15109",
+    "from": "Lang Göns",
+    "fromGl": "1",
+    "to": "Frankfurt West",
+    "toGl": "5",
+    "dep": "09:54",
+    "arr": "10:26"
+   },
+   {
+    "x": "9 Min.",
+    "text": "Gleis 5 → Gleis 2"
+   },
+   {
+    "k": "s",
+    "line": "S5",
+    "dir": "Richtung Frankfurt Süd",
+    "from": "Frankfurt West",
+    "fromGl": "2",
+    "to": "Frankfurt Süd",
+    "toGl": "1",
+    "dep": "10:35",
+    "arr": "10:52"
+   },
+   {
+    "x": "67 Min.",
+    "text": "Zeit für einen Kaffee"
+   },
+   {
+    "k": "f",
+    "line": "FLX10",
+    "dir": "Richtung Hamburg ZOB",
+    "from": "Frankfurt Süd",
+    "to": "Berlin Hbf",
+    "dep": "11:59",
+    "arr": "16:02",
+    "seat": "Wagen 4 · Platz 3B",
+    "flix": {
+     "order": "3424456525",
+     "from": "Frankfurt Süd",
+     "to": "Berlin Hbf|Berlin Hauptbahnhof"
+    }
+   },
+   {
+    "x": "≈ 8 Min.",
+    "text": "raus zur Tram (Invalidenstraße)"
+   },
+   {
+    "k": "w",
+    "line": "Tram M10",
+    "dir": "Richtung Warschauer Str. · alle paar Min.",
+    "from": "Berlin Hbf",
+    "to": "Prenzlauer Berg",
+    "dep": "≈ 16:12",
+    "arr": "≈ 16:35"
+   },
+   {
+    "end": true,
+    "at": "≈ 16:40",
+    "text": "Zuhause",
+    "sub": "Prenzlauer Berg"
+   }
+  ],
+  "transfers": []
  }
 ]

@@ -1,23 +1,24 @@
 name: Reise-Alarm
 
+# GitHub startet geplante Läufe sehr unzuverlässig (teils nur wenige pro Tag).
+# Deshalb: ein paar Startzeitpunkte pro Tag, und am Reisetag bleibt der Lauf
+# selbst in einer Schleife aktiv und prüft alle 5 Minuten, bis die Reise vorbei ist.
 on:
   schedule:
-    # alle 10 Min. zwischen 05:00 und 17:59 UTC (= 06–18 Uhr Winterzeit, 07–19 Uhr Sommerzeit).
-    # An Tagen ohne Reise beendet sich das Skript nach einer Sekunde.
-    - cron: "*/10 5-17 * * *"
-    # Übersicht am Vortag (18:00 bzw. 19:00 Uhr)
-    - cron: "5 17,18 * * *"
+    - cron: "40 4 * * *"    # ~05:40/06:40 Uhr
+    - cron: "0 9 * * *"     # ~10/11 Uhr, falls der frühe Lauf ausfällt oder endet
+    - cron: "0 13 * * *"    # ~14/15 Uhr
+    - cron: "5 17,18 * * *" # Übersicht am Vortag
   workflow_dispatch:
     inputs:
       test:
-        description: "Test-Push schicken und API prüfen"
+        description: "Test-Push schicken"
         type: boolean
         default: true
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  actions: write
 
 concurrency:
   group: reise-alarm
@@ -26,32 +27,37 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    outputs:
-      changed: ${{ steps.save.outputs.changed }}
-    timeout-minutes: 5
+    timeout-minutes: 350
+    env:
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Prüfen
-        env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: python check.py ${{ (github.event_name == 'workflow_dispatch' && inputs.test) && '--test' || '' }}
-      - name: Status speichern
-        id: save
+      - name: Prüfen (am Reisetag alle 5 Min.)
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            git config user.name "reise-alarm"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add state.json docs/status.json
-            git commit -m "Echtzeit-Status $(TZ=Europe/Berlin date +'%d.%m. %H:%M')"
-            git pull --rebase -q && git push -q
+          git config user.name "reise-alarm"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          publish() {
+            if [ -n "$(git status --porcelain)" ]; then
+              git add state.json docs/status.json
+              git commit -q -m "Echtzeit-Status $(TZ=Europe/Berlin date +'%d.%m. %H:%M')"
+              git pull -q --rebase && git push -q
+              gh workflow run pages.yml --ref main || true
+            fi
+          }
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.test }}" = "true" ]; then
+            python check.py --test; publish; exit 0
           fi
-
-  pages:
-    needs: check
-    if: needs.check.outputs.changed == 'true'
-    uses: ./.github/workflows/pages.yml
+          start=$(date +%s)
+          while true; do
+            python check.py || true
+            publish
+            python check.py --active || break
+            [ $(( $(date +%s) - start )) -gt 20400 ] && break   # nach 5:40 Std. Platz für den nächsten Lauf
+            sleep 300
+            git pull -q --rebase || true
+          done
