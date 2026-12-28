@@ -1,10 +1,13 @@
-name: Hosting testen
-on: workflow_dispatch
+name: Flix-Buchung prüfen
+on:
+  workflow_dispatch:
+    inputs:
+      order: { description: "Flix-Buchungsnummer", required: true }
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - run: |
-          for u in https://raw.githack.com/joshuaperlbach-dot/reise-alarm/main/docs/index.html https://raw.githack.com/joshuaperlbach-dot/reise-alarm/main/docs/status.json https://cdn.jsdelivr.net/gh/joshuaperlbach-dot/reise-alarm@main/docs/index.html; do
-            echo "== $u"; curl -sI -L "$u" | grep -i "^HTTP\|content-type\|cache-control"; done
+      - uses: actions/checkout@v4
+      - run: python3 tools/flix_probe.py
+        env: { FLIX_ORDER: "${{ inputs.order }}" }
