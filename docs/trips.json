@@ -320,7 +320,7 @@
    {
     "x": "5 Min.",
     "tight": true,
-    "text": "Gleis 5 → Gleis 3"
+    "text": "Gl. 5 → Gl. 3"
    },
    {
     "k": "s",
@@ -346,7 +346,9 @@
     "toGl": "6",
     "dep": "13:58",
     "arr": "17:54",
-    "seat": "Wagen 5 · Platz 8A"
+    "seat": "Wagen 5 · Platz 8A",
+    "routeFile": "route-2026-12-20-langgoens-3.json",
+    "routeReverse": true
    },
    {
     "x": "≈ 6 Min.",

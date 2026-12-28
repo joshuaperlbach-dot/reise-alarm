@@ -57,7 +57,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--txt);fo
 .rail .fill{position:absolute;left:6px;right:6px;top:6px;border-radius:9px;background:linear-gradient(var(--peach),var(--peachd));opacity:.55;height:0;transition:height .8s}
 .rail .tick{position:absolute;left:5px;width:8px;height:8px;border-radius:50%;background:var(--bg);box-shadow:var(--raise-s);transform:translateY(-50%)}
 .rail .tick.done{background:var(--peach);box-shadow:none;opacity:.7}
-.rail .dot{position:absolute;left:50%;width:34px;height:34px;margin-left:-17px;display:grid;place-items:center;font:800 12px/1 var(--num);color:#2b1a12;border-radius:50%;background:var(--peach);box-shadow:3px 4px 8px rgba(120,60,20,.4),inset -3px -4px 6px rgba(0,0,0,.18),inset 3px 3px 5px rgba(255,255,255,.45);transform:translateY(-50%);transition:top .8s}
+.rail .dot{z-index:2;position:absolute;left:50%;width:34px;height:34px;margin-left:-17px;display:grid;place-items:center;font:800 12px/1 var(--num);color:#2b1a12;border-radius:50%;background:var(--peach);box-shadow:3px 4px 8px rgba(120,60,20,.4),inset -3px -4px 6px rgba(0,0,0,.18),inset 3px 3px 5px rgba(255,255,255,.45);transform:translateY(-50%);transition:top .8s}
 
 </style>
 <div class="rail" id="rail" aria-label="Reisefortschritt"><div class="fill" id="fill"></div><div class="dot" id="dot">0%</div></div>
@@ -119,7 +119,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--txt);fo
 .leg+.leg{margin-top:-30px}
 .leg.s{background:var(--cS)}.leg.r{background:var(--cR)}.leg.f{background:var(--cF)}.leg.w{background:var(--cW)}
 .leg:last-child{padding-bottom:18px}
-.leg.past{opacity:.55}
+.leg.past{filter:saturate(.4) brightness(.86)}
 .leg.now{box-shadow:0 0 0 3px var(--peach),0 -6px 16px rgba(60,40,20,.18)}
 .leg .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .leg h3{margin:0;font:700 clamp(19px,5.4vw,23px)/1.15 var(--txt);letter-spacing:-.01em;text-wrap:balance}
@@ -137,8 +137,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--txt);fo
 .tag.hot{background:#a3260c;color:#fff}
 .leg .sub{font-size:14px;font-weight:600;opacity:.8}
 .leg .warn{font-size:14px;font-weight:700;color:#8e1f08;margin:0}
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bar);border-radius:999px;padding:8px 8px 8px 14px;font-size:13px;font-weight:600;margin-top:2px}
-.bar .tag{margin-left:auto}
+.bar{display:flex;gap:10px;align-items:center;background:var(--bar);border-radius:20px;padding:8px 8px 8px 14px;font-size:13px;font-weight:600;margin-top:2px}
+.bar .tag{margin-left:auto;flex:none}.bar>span:first-child{min-width:0}
 .bar .tag.ok{background:#2f6b4a;color:#fff}.bar .tag.bad{background:#a3260c;color:#fff}
 </style>
 <div class="sh"><h2>Ablauf</h2><span class="lbl" id="legcnt"></span></div>
@@ -157,7 +157,7 @@ footer{font-size:13px;color:var(--mut);text-align:center}
 </style>
 <div class="sh"><h2>Mitnehmen</h2><span class="lbl" id="cnt"></span></div>
 <section class="clay check" id="check"></section>
-<footer><span id="upd">Echtzeit wird alle 10 Min. aktualisiert. Zeiten mit ≈ sind geschätzt.</span><br>Kartendaten © OpenStreetMap-Mitwirkende</footer>
+<footer><span id="upd">Noch keine Echtzeit, es gelten die Planzeiten. Zeiten mit ≈ sind geschätzt.</span><br>Kartendaten © OpenStreetMap-Mitwirkende</footer>
 </main>
 
 <script>
@@ -196,11 +196,12 @@ function T(i,k){
 function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
 function dayState(){const t=ymd(new Date());return t<trip.date?"before":t>trip.date?"after":"today"}
 
+const hasArr=p=>p.arrStep!=null&&p!==trip.places[0];
 function events(){
   const ev=[],s0=T(0,"dep");
-  ev.push({min:s0.min,t:s0,title:"Losgehen",sub:"zu Fuß zur "+trip.steps[0].to});
+  const f=trip.steps[0];ev.push(f.k==="w"?{min:s0.min,t:s0,title:"Losgehen",sub:"zu Fuß zur "+f.to}:{min:s0.min,t:s0,title:f.line+" ab "+f.from,sub:f.dir||""});
   trip.places.forEach(p=>{
-    if(p.arrStep>0){const a=T(p.arrStep,"arr");ev.push({min:a.min,t:a,title:"an "+p.name,sub:p.depStep!=null?"Umstieg":p.todo})}
+    if(hasArr(p)){const a=T(p.arrStep,"arr");ev.push({min:a.min,t:a,title:"an "+p.name,sub:p.depStep!=null?"Umstieg":p.todo})}
     if(p.depStep>0){const d=T(p.depStep,"dep"),s=trip.steps[p.depStep];ev.push({min:d.min,t:d,title:s.line+" ab "+p.name,sub:s.dir||""})}
   });
   return ev.sort((a,b)=>a.min-b.min);
@@ -261,13 +262,15 @@ function mePos(pts,L,R){
 }
 function fullRoute(){
   if(!flixRoute||!flixRoute.length)return trip.route;
-  const P=trip.places,i0=P.findIndex(p=>p.id==="ffm-sued"),before=P.slice(0,i0).map(p=>[p.lon,p.lat]),after=P.slice(i0).map(p=>[p.lon,p.lat]);
-  return[...before,...flixRoute,...after];
+  const P=trip.places,fi=trip.steps.findIndex(s=>s.routeFile||s.flix),pt=p=>[p.lon,p.lat];
+  const k=P.findIndex(p=>p.depStep===fi);if(k<0)return trip.route;
+  const mid=trip.steps[fi].routeReverse?[...flixRoute].reverse():flixRoute;
+  return[...P.slice(0,k+1).map(pt),...mid,...P.slice(k+1).map(pt)];
 }
 let mapOverride=null; // null = automatisch, "far" = Übersicht, sonst Orts-ID
 function atStation(){
   const st=dayState(),now=nowMin();if(st==="after")return trip.places.at(-1);if(st!=="today")return null;
-  for(const p of trip.places){const a=p.arrStep>0?T(p.arrStep,"arr").min-3:T(0,"dep").min-60,d=p.depStep!=null?T(p.depStep,"dep").min:1e9;if(now>=a&&now<=d)return p}
+  for(const p of trip.places){const a=hasArr(p)?T(p.arrStep,"arr").min-3:T(0,"dep").min-60,d=p.depStep!=null?T(p.depStep,"dep").min:1e9;if(now>=a&&now<=d)return p}
   return null}
 function nearPlace(){return trip.places[Math.max(0,curIdx())]}
 function mapTarget(){if(mapOverride==="far")return null;if(mapOverride)return trip.places.find(p=>p.id===mapOverride)||null;return atStation()}
@@ -292,6 +295,7 @@ function drawMap(){
   for(const s of (Object.values(live.flix||{})[0]||{}).stops||[]){if(!s.lat||trip.places.some(p=>Math.abs(p.lat-s.lat)<.05&&Math.abs(p.lon-s.lon)<.05))continue;
     const [x,y]=proj([s.lon,s.lat]);g+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--hi)" stroke="var(--wallR)" stroke-width="2"/><text x="${x+8}" y="${y+4}" font-family="Instrument Sans,sans-serif" font-size="12" font-weight="600" fill="var(--mut)">${esc(s.name)}</text>`}
   const labels={suedkreuz:["Berlin",12,-12,"start"],"ffm-hbf":["Frankfurt",-14,14,"end"],giessen:["Gießen",-14,-6,"end"],langgoens:["Lang Göns",-14,-6,"end"]};
+  if(!trip.places.some(p=>p.id==="ffm-hbf"))labels["ffm-sued"]=labels["ffm-hbf"];
   trip.places.forEach(p=>{const [x,y]=proj([p.lon,p.lat]),l=labels[p.id];
     g+=`<ellipse cx="${x}" cy="${y+3}" rx="7" ry="4" fill="var(--wallR)"/><rect x="${x-7}" y="${y-2}" width="14" height="5" fill="var(--wallR)"/><ellipse cx="${x}" cy="${y-2}" rx="7" ry="4" fill="var(--hi)" stroke="var(--wallL)"/>`;
     if(l)g+=`<text x="${x+l[1]}" y="${y+l[2]}" text-anchor="${l[3]}" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="14" fill="var(--ink2)">${esc(l[0])}</text>`});
@@ -299,13 +303,13 @@ function drawMap(){
   g+=`<circle class="me-ring" cx="${mx}" cy="${my-4}" r="9" fill="var(--peach)"/><circle cx="${mx+1.5}" cy="${my-1}" r="9" fill="var(--lo)" opacity=".5"/><circle cx="${mx}" cy="${my-4}" r="9" fill="var(--peach)" stroke="var(--hi)" stroke-width="2.5"/>`;
   $("#map").innerHTML=g;
   $("#mapnote").textContent=(flixRoute&&flixRoute.length?"FlixTrain-Strecke laut Flix · ":"Strecke vereinfacht · ")+"Umriss: Natural Earth";
-  $("#mapcap").innerHTML=`<span class="pill">Berlin → ${esc(trip.places.at(-1).name)}</span><span class="pill hot">${Math.round(progress()*100)} %</span>`;
+  $("#mapcap").innerHTML=`<span class="pill">${esc(trip.title)}</span><span class="pill hot">${Math.round(progress()*100)} %</span>`;
 }
 
 // ---------- Fahrt-Karten ----------
 function curIdx(){const st=dayState(),now=nowMin();let cur=-1;
   if(st==="after")return trip.places.length-1;
-  if(st==="today")trip.places.forEach((p,j)=>{const a=p.arrStep>0?T(p.arrStep,"arr").min:T(0,"dep").min;if(now>=a-5)cur=j});
+  if(st==="today")trip.places.forEach((p,j)=>{const a=hasArr(p)?T(p.arrStep,"arr").min:T(0,"dep").min;if(now>=a-5)cur=j});
   return cur}
 function renderLegs(){
   const st=dayState(),now=nowMin(),S=trip.steps,tr=live.transfers||{};
@@ -319,7 +323,7 @@ function renderLegs(){
     if(nx&&nx.end)bar=`<div class="bar">${esc(nx.text)} · ${esc(nx.sub)}</div>`;
     else if(nx){const j=S.indexOf(nx),gap=T(j,"dep").min-a.min;
       const lt=Object.entries(tr).find(([k])=>+k.split(">")[0].split("-")[0]===i)?.[1];
-      bar=`<div class="bar">${gap} Min. Umstieg${x?.text?" · "+esc(x.text):""}${lt?`<span class="tag ${lt.ok?"ok":"bad"}">${esc(S[+Object.keys(tr).find(k=>+k.split(">")[0].split("-")[0]===i).split(">")[1].split("-")[0]].line)} ${lt.ok?"klappt":"wackelt"} · ${lt.slack} Min.</span>`:x?.tight?`<span class="tag">knapp</span>`:""}</div>`}
+      bar=`<div class="bar"><span>${gap} Min. Umstieg${x?.text?" · "+esc(x.text):""}</span>${lt?`<span class="tag ${lt.ok?"ok":"bad"}">${esc(S[+Object.keys(tr).find(k=>+k.split(">")[0].split("-")[0]===i).split(">")[1].split("-")[0]].line)} ${lt.ok?"klappt":"wackelt"} · ${lt.slack} Min.</span>`:x?.tight?`<span class="tag">knapp</span>`:""}</div>`}
     const chip=d.gl?`<div class="chip${d.glChg?" chg":""}"><span><small>Gleis</small><b>${esc(d.gl)}</b></span></div>`
       :`<div class="chip"><span><b style="font-size:${s.k==="w"?13:19}px">${esc({w:"Fuß",s:"S",f:"FLX",r:"RB"}[s.k]||"")}</b></span></div>`;
     const tt=t=>`<span class="tt${t.late?" late":""}">${t.late?`<s>${esc(t.plan)}</s>`:""}${t.approx?"≈":""}${esc(t.time)}</span>`;
@@ -327,7 +331,7 @@ function renderLegs(){
     return`<article class="leg ${s.k} ${state}" style="z-index:${n+1}">
       <div class="hd"><h3>${esc(s.from)} <span>→</span> ${esc(s.to)}</h3>${chip}</div>
       <div class="tr">${tt(d)}<span class="arrow">→</span>${tt(a)}<span class="tag">${esc(s.line)}</span>${d.late?`<span class="tag hot">+${d.late} Min.</span>`:a.late?`<span class="tag hot">+${a.late} Min.</span>`:""}${a.gl&&a.gl!==d.gl?`<span class="tag${a.glChg?" hot":""}">an Gl. ${esc(a.gl)}</span>`:""}</div>
-      ${s.dir||s.seat?`<div class="sub">${esc(s.dir||"")}${s.seat?`${s.dir?" · ":""}<b>${esc(s.seat)}</b>`:""}</div>`:""}
+      ${s.dir||s.seat?`<div class="sub">${esc(s.dir||"")}${s.seat?`${s.dir?" · ":""}<b style="white-space:nowrap">${esc(s.seat)}</b>`:""}</div>`:""}
       ${d.cancel||a.cancel?`<p class="warn">Fällt aus! Alternative in der DB-App suchen.</p>`:""}
       ${rem.map(r=>`<p class="warn">⚠ ${esc(r)}</p>`).join("")}
       ${bar}
@@ -368,7 +372,7 @@ function renderRail(){
   const pr=progress(),rail=$("#rail"),h=rail.clientHeight-12;
   rail.querySelectorAll(".tick").forEach(t=>t.remove());
   const ev=events(),a=ev[0].min,b=ev.at(-1).min,now=nowMin(),st=dayState();
-  trip.places.forEach(p=>{const m=p.arrStep>0?T(p.arrStep,"arr").min:a,t=document.createElement("div");
+  trip.places.forEach(p=>{const m=hasArr(p)?T(p.arrStep,"arr").min:a,t=document.createElement("div");
     t.className="tick"+((st==="after"||st==="today"&&now>=m)?" done":"");t.style.top=(6+h*(m-a)/(b-a))+"px";rail.appendChild(t)});
   const y=6+h*pr;$("#dot").style.top=y+"px";$("#fill").style.height=Math.max(0,y-6)+"px";
   $("#dot").textContent=Math.round(pr*100)+"%";
@@ -384,7 +388,7 @@ function renderCheck(){
 function render(){
   if(!trip)return;document.title=trip.title;
   renderTop();drawMap();renderLegs();renderRail();renderCheck();
-  if(updated){const u=new Date(updated);$("#upd").textContent=`Echtzeit, Stand ${u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}. Zeiten mit ≈ sind geschätzt.`}
+  if(updated&&Object.keys(live.legs||{}).length){const u=new Date(updated);$("#upd").textContent=`Echtzeit, Stand ${u.toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}. Zeiten mit ≈ sind geschätzt.`}
 }
 $("#check").addEventListener("change",e=>{try{localStorage.setItem(trip.id+"-c"+e.target.dataset.i,e.target.checked?"1":"0")}catch(_){}renderCheck()});
 const ro=new ResizeObserver(()=>{if(trip)renderRail()});ro.observe($("#rail"));
